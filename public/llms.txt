@@ -18,6 +18,9 @@ PrismaWeb est dirigée par Enzo Galle (entrepreneur individuel, micro-entreprise
 - [Blog](https://prismaweb.fr/blog)
 - [Contact](https://prismaweb.fr/contact)
 
+## Articles
+- [Pourquoi un site professionnel est indispensable pour un artisan ou un commerçant](https://prismaweb.fr/blog/site-web-indispensable-artisan-commercant)
+
 ## Contact
 - Email : contact@prismaweb.fr
 - Téléphone : 07 71 65 75 28
