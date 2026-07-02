@@ -226,6 +226,202 @@ export const posts: Post[] = [
       },
     ],
   },
+  {
+    slug: "seo-local-strasbourg-google",
+    title: "SEO local : comment apparaître en premier sur Google à Strasbourg",
+    metaTitle: "SEO local : premier sur Google à Strasbourg | PrismaWeb",
+    description:
+      "Local pack, fiche Google Business Profile, avis, NAP : le guide concret pour faire apparaître votre entreprise en premier sur Google à Strasbourg et en Alsace.",
+    excerpt:
+      "Quand un client cherche « près de moi », Google met trois entreprises en avant sur la carte. Voici comment devenir l'une d'elles à Strasbourg, étape par étape.",
+    category: "SEO",
+    author: "Enzo Galle",
+    datePublished: "2026-07-02",
+    readingMinutes: 7,
+    cover: {
+      src: "/blog/recherche-locale-mobile.webp",
+      alt: "Personne utilisant une application de navigation GPS sur son smartphone pour trouver un commerce à proximité.",
+      credit: "Theo Decker / Pexels",
+    },
+    content: [
+      {
+        type: "lead",
+        text: "« Coiffeur près de moi », « serrurier Strasbourg », « restaurant Petite France »… Des milliers de fois par jour, des habitants de l'agglomération cherchent un professionnel sur Google. À chaque recherche, trois établissements seulement s'affichent en haut, sur la carte. Être l'un d'eux change tout — et ça se travaille.",
+      },
+      {
+        type: "heading",
+        text: "Le « local pack » : les 3 résultats qui captent l'attention",
+      },
+      {
+        type: "paragraph",
+        text: "Sur une recherche locale, Google affiche d'abord une carte et un bloc de trois établissements : le **local pack**. C'est lui qui récolte l'essentiel des clics et des appels, bien avant les résultats classiques en dessous. Tout l'enjeu du SEO local, c'est d'entrer dans ce trio.",
+      },
+      {
+        type: "paragraph",
+        text: "Bonne nouvelle : ici, vous ne concourez pas contre la France entière, mais contre les professionnels de votre zone. Un artisan bien optimisé à Strasbourg peut passer devant des concurrents installés depuis des années mais absents du web.",
+      },
+      {
+        type: "heading",
+        text: "Ce que Google regarde pour vous classer",
+      },
+      {
+        type: "paragraph",
+        text: "Google résume lui-même son classement local à trois critères :",
+      },
+      {
+        type: "steps",
+        ordered: true,
+        items: [
+          {
+            strong: "La pertinence.",
+            text: "À quel point votre activité correspond à la recherche. Une fiche et un site clairs, avec les bonnes catégories et les bons mots, aident Google à comprendre ce que vous faites.",
+          },
+          {
+            strong: "La distance.",
+            text: "La proximité entre l'internaute et votre adresse ou votre zone d'intervention. Vous ne pouvez pas la changer, mais vous pouvez indiquer précisément votre secteur.",
+          },
+          {
+            strong: "La notoriété.",
+            text: "La réputation de votre établissement : avis clients, mentions sur d'autres sites, ancienneté, popularité du site. C'est le levier sur lequel vous avez le plus de marge.",
+          },
+        ],
+      },
+      {
+        type: "heading",
+        text: "Votre fiche Google Business Profile : le levier n°1",
+      },
+      {
+        type: "paragraph",
+        text: "Avant même votre site, c'est votre **fiche Google Business Profile** qui vous fait entrer dans le local pack. Une fiche complète et active peut vous faire gagner des places en quelques semaines. Les essentiels :",
+      },
+      {
+        type: "bullets",
+        items: [
+          "une catégorie principale précise (« Fleuriste » plutôt que « Magasin »), plus des catégories secondaires ;",
+          "nom, adresse et téléphone exacts, horaires à jour, zone desservie ;",
+          "des photos réelles et régulières de vos réalisations, de votre équipe, de votre boutique ;",
+          "vos services et prestations détaillés ;",
+          "des posts réguliers (nouveautés, actualités) pour montrer que la fiche est vivante.",
+        ],
+      },
+      {
+        type: "image",
+        image: {
+          src: "/blog/vitrine-commerce-rue.webp",
+          alt: "Devanture colorée d'un commerce de proximité avec ses étals installés en pleine rue.",
+          credit: "Jonas Horsch / Pexels",
+        },
+      },
+      {
+        type: "heading",
+        text: "Les avis clients : votre meilleur carburant",
+      },
+      {
+        type: "paragraph",
+        text: "Les avis pèsent lourd dans le classement — et dans la décision de vous appeler. Ce qui compte : **le nombre, la régularité et vos réponses**. Quelques réflexes simples :",
+      },
+      {
+        type: "steps",
+        items: [
+          {
+            strong: "Demandez, systématiquement.",
+            text: "Un client satisfait laisse rarement un avis spontanément. Un message ou un QR code en fin de prestation suffit souvent.",
+          },
+          {
+            strong: "Répondez à tous les avis.",
+            text: "Positifs comme négatifs. Une réponse posée à un avis mitigé rassure plus qu'un mur de cinq étoiles sans aucune réaction.",
+          },
+          {
+            strong: "Restez régulier.",
+            text: "Cinq avis récents valent mieux que vingt avis d'il y a trois ans. La fraîcheur compte.",
+          },
+        ],
+      },
+      {
+        type: "image",
+        image: {
+          src: "/blog/avis-clients-etoiles.webp",
+          alt: "Écran affichant une note de cinq étoiles, symbole des avis clients positifs.",
+          credit: "Towfiqu barbhuiya / Pexels",
+        },
+      },
+      {
+        type: "heading",
+        text: "Cohérence des informations (NAP) et citations",
+      },
+      {
+        type: "paragraph",
+        text: "**NAP**, pour Nom, Adresse, Téléphone. Ces trois informations doivent être **strictement identiques** partout où votre entreprise apparaît : site, fiche Google, annuaires, réseaux sociaux, Pages Jaunes… La moindre incohérence — un ancien numéro, une adresse abrégée différemment — brouille Google et vous fait perdre en crédibilité. Une base propre et cohérente renforce votre notoriété locale.",
+      },
+      {
+        type: "heading",
+        text: "Votre site aussi joue : le SEO local on-page",
+      },
+      {
+        type: "paragraph",
+        text: "La fiche ne fait pas tout. Votre site envoie des signaux que Google croise avec elle :",
+      },
+      {
+        type: "bullets",
+        items: [
+          "la ville et la région dans les titres, les balises et les textes — naturellement, sans bourrage ;",
+          "des données structurées **LocalBusiness** qui décrivent votre activité, votre zone et vos horaires ;",
+          "une page ou une section par prestation ou par secteur d'intervention ;",
+          "un site rapide et impeccable sur mobile, où se font la plupart des recherches locales ;",
+          "du contenu qui répond aux questions locales — un blog y aide beaucoup.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Ces fondations techniques sont intégrées d'office dans les sites que nous construisons. Si vous vous demandez encore si un site vaut le coup, on l'explique ici : [pourquoi un site est indispensable pour un artisan ou un commerçant](/blog/site-web-indispensable-artisan-commercant).",
+      },
+      {
+        type: "image",
+        image: {
+          src: "/blog/seo-analyse-ordinateur.webp",
+          alt: "Ordinateur portable affichant des courbes de statistiques et de performance sur un bureau.",
+          credit: "Joshua Mayo / Pexels",
+        },
+      },
+      {
+        type: "heading",
+        text: "Par où commencer, concrètement",
+      },
+      {
+        type: "paragraph",
+        text: "Dans l'ordre : revendiquez et complétez à fond votre fiche Google Business Profile, lancez une routine d'avis clients, vérifiez la cohérence de vos informations partout, puis appuyez le tout sur un site optimisé pour le local. Chaque brique renforce les autres.",
+      },
+      {
+        type: "cta",
+        text: "Envie d'un site pensé dès le départ pour vous faire remonter sur Google à Strasbourg ? Voyons ensemble votre projet — le premier échange est gratuit et sans engagement.",
+        label: "Discuter de mon référencement local",
+        href: "/contact",
+      },
+    ],
+    faqs: [
+      {
+        question: "Combien de temps faut-il pour voir des résultats en SEO local ?",
+        answer:
+          "Une fiche Google Business Profile bien optimisée peut bouger en quelques semaines. Le référencement du site et l'effet des avis se construisent sur quelques mois. Le SEO local est un marathon régulier, pas un sprint.",
+      },
+      {
+        question:
+          "Faut-il une adresse physique pour apparaître dans le local pack ?",
+        answer:
+          "Pas forcément. Les professionnels qui se déplacent (plombier, électricien…) peuvent définir une zone d'intervention sans afficher d'adresse précise. C'est le cas de nombreux artisans à Strasbourg et dans le Bas-Rhin.",
+      },
+      {
+        question: "Les avis Google sont-ils vraiment décisifs ?",
+        answer:
+          "Oui. Ils influencent à la fois votre classement dans le local pack et la décision du client de vous contacter. Leur nombre, leur fraîcheur et vos réponses comptent autant que la note moyenne.",
+      },
+      {
+        question: "Puis-je faire mon SEO local moi-même ?",
+        answer:
+          "Les bases — compléter sa fiche, demander des avis — sont à votre portée. La partie technique du site (données structurées, vitesse, pages locales) gagne à être confiée à un professionnel. C'est précisément ce que PrismaWeb intègre dès la création.",
+      },
+    ],
+  },
 ];
 
 export function getPost(slug: string): Post | undefined {

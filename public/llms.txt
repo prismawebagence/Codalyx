@@ -20,6 +20,7 @@ PrismaWeb est dirigée par Enzo Galle (entrepreneur individuel, micro-entreprise
 
 ## Articles
 - [Pourquoi un site professionnel est indispensable pour un artisan ou un commerçant](https://prismaweb.fr/blog/site-web-indispensable-artisan-commercant)
+- [SEO local : comment apparaître en premier sur Google à Strasbourg](https://prismaweb.fr/blog/seo-local-strasbourg-google)
 
 ## Contact
 - Email : contact@prismaweb.fr

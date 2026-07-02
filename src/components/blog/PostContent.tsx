@@ -3,17 +3,39 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { PostBlock } from "@/lib/posts";
 
-/** Rend le gras inline noté `**ainsi**` sans dépendance markdown. */
+/**
+ * Rend le gras `**ainsi**` et les liens `[libellé](/chemin)` inline, sans
+ * dépendance markdown. Les liens internes utilisent next/link.
+ */
 function renderRich(text: string) {
-  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
-    i % 2 === 1 ? (
-      <strong key={i} className="font-semibold text-[#0A0A0A]">
-        {part}
-      </strong>
-    ) : (
-      part
-    ),
-  );
+  const nodes: React.ReactNode[] = [];
+  const regex = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  let key = 0;
+  let match: RegExpExecArray | null;
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > last) nodes.push(text.slice(last, match.index));
+    if (match[1] !== undefined) {
+      nodes.push(
+        <strong key={key++} className="font-semibold text-[#0A0A0A]">
+          {match[1]}
+        </strong>,
+      );
+    } else {
+      nodes.push(
+        <Link
+          key={key++}
+          href={match[3]}
+          className="font-medium text-[#FF6B2C] underline underline-offset-2 transition-colors hover:text-[#E55A1F]"
+        >
+          {match[2]}
+        </Link>,
+      );
+    }
+    last = regex.lastIndex;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
 }
 
 function Figure({
