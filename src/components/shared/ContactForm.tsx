@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import Link from "next/link";
 import { Send, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -209,6 +210,19 @@ export default function ContactForm() {
           </>
         )}
       </Button>
+
+      <p className="text-xs leading-relaxed text-[#71717A]">
+        En envoyant ce formulaire, vous acceptez que vos donn&eacute;es soient
+        utilis&eacute;es uniquement pour traiter votre demande. Elles ne sont
+        jamais revendues.{" "}
+        <Link
+          href="/politique-confidentialite"
+          className="underline underline-offset-2 hover:text-[#FF6B2C]"
+        >
+          Politique de confidentialit&eacute;
+        </Link>
+        .
+      </p>
     </form>
   );
 }
