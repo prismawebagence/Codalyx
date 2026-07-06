@@ -1,17 +1,16 @@
 import type { NextConfig } from "next";
 
-// CSP large mais explicite — autorise Spline (anciennes démos), Calendly (BookingCTA),
-// Google Fonts, Pexels (images/vidéos) et Picsum (images des démos). Tout le reste reste bloqué.
+// CSP explicite — autorise Calendly (BookingCTA), Google Fonts, Pexels et
+// Picsum (images des démos). Tout le reste est bloqué.
 const csp = [
   "default-src 'self'",
-  // Spline + Calendly nécessitent 'unsafe-eval' (WASM) et 'unsafe-inline' (runtime).
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://assets.calendly.com https://*.spline.design https://unpkg.com",
+  // Calendly nécessite 'unsafe-inline' (runtime) et 'unsafe-eval'.
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://assets.calendly.com",
   "style-src 'self' 'unsafe-inline' https://assets.calendly.com https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://images.pexels.com https://picsum.photos https://*.spline.design https://*.calendly.com",
-  "font-src 'self' data: https://fonts.gstatic.com https://*.spline.design",
-  // Spline charge scène + textures depuis prod.spline.design + CDNs variés.
+  "img-src 'self' data: blob: https://images.pexels.com https://picsum.photos https://*.calendly.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https: wss: blob: data:",
-  "media-src 'self' blob: data: https://videos.pexels.com https://*.spline.design",
+  "media-src 'self' blob: data:",
   "frame-src https://calendly.com https://*.calendly.com",
   "worker-src 'self' blob:",
   "child-src 'self' blob:",
@@ -41,7 +40,6 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.pexels.com", pathname: "/**" },
-      { protocol: "https", hostname: "videos.pexels.com", pathname: "/**" },
       { protocol: "https", hostname: "picsum.photos", pathname: "/**" },
     ],
   },
