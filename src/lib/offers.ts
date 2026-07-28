@@ -1,4 +1,4 @@
-export type OfferTier = "vitrine" | "business" | "pro";
+export type OfferTier = "vitrine" | "sur-mesure";
 
 export type Offer = {
   tier: OfferTier;
@@ -14,6 +14,8 @@ export type Offer = {
   examples: string;
   pitch: string;
   featured: boolean;
+  /** Offre sans prix fixe : le tarif est établi sur devis, au cas par cas. */
+  custom?: boolean;
   href: string;
   included: string[];
   excluded: string[];
@@ -34,7 +36,7 @@ export const offers: Offer[] = [
     ideal: "Artisan, indépendant, commerçant local qui veut exister sur Google sans complexité.",
     examples: "Coiffeur, plombier, photographe, coach, fleuriste.",
     pitch: "Un site professionnel opérationnel en moins d’une semaine, à 3x moins cher qu’une agence.",
-    featured: false,
+    featured: true,
     href: "/offres/vitrine",
     included: [
       "Site HTML/CSS responsive (mobile, tablette, ordinateur)",
@@ -52,85 +54,47 @@ export const offers: Offer[] = [
       "Espace client ou espace membre",
       "Boutique en ligne ou paiement",
       "Création de textes, photos ou vidéos",
-      "Modifications après livraison (Maintenance Contenu)",
+      "Modifications après livraison (voir Maintenance & Sérénité)",
       "Achat du nom de domaine (≈ 10–15€/an, à la charge du client)",
     ],
   },
   {
-    tier: "business",
-    slug: "business",
-    name: "Pack Business",
-    price: 1490,
-    priceFormatted: "1 490",
-    delay: "10 à 14 jours ouvrés",
-    payment: "50% à la signature (745€) — 50% à la livraison (745€)",
-    tagline: "Le site que vous pilotez vous-même.",
+    tier: "sur-mesure",
+    slug: "sur-mesure",
+    name: "Offre Sur-Mesure",
+    price: 0,
+    priceFormatted: "Sur devis",
+    delay: "Selon le projet",
+    payment: "Modalités définies dans le devis",
+    tagline: "Le site pensé entièrement autour de votre besoin.",
     description:
-      "Un site que vous modifiez vous-même en deux minutes, sans appeler personne.",
-    ideal: "PME, profession de santé, artisan confirmé qui veut autonomie et professionnalisme.",
-    examples: "Kinésithérapeute, restaurant, agence immobilière indé, architecte d’intérieur.",
-    pitch: "Un site que vous pouvez mettre à jour vous-même en 2 minutes, sans appeler personne.",
-    featured: true,
-    href: "/offres/business",
-    included: [
-      "Tout ce qui est dans le Pack Vitrine",
-      "Jusqu’à 8 pages",
-      "CMS Sanity intégré : modifiez textes et images depuis votre téléphone",
-      "Galerie photos avec catégories",
-      "Google Maps intégré",
-      "Formulaire de réservation ou prise de contact avancée",
-      "SEO avancé : structure sémantique, mots-clés, vitesse optimisée",
-      "4 révisions incluses",
-      "Formation CMS d’1 heure",
-      "Rapport de mise en ligne",
-    ],
-    excluded: [
-      "Boutique e-commerce ou paiement en ligne",
-      "Espace membre ou accès sécurisé",
-      "Intégrations complexes (ERP, CRM, logiciel métier)",
-      "Création de textes, photos ou vidéos",
-      "Modifications de code après livraison (Maintenance Technique)",
-    ],
-  },
-  {
-    tier: "pro",
-    slug: "pro",
-    name: "Pack Pro",
-    price: 2490,
-    priceFormatted: "2 490",
-    delay: "21 à 30 jours ouvrés",
-    payment: "50% à la signature (1 245€) — 50% à la livraison (1 245€)",
-    tagline: "Le niveau d’une agence parisienne.",
-    description:
-      "Le niveau d’une agence parisienne, livré à Strasbourg en 3 semaines pour 2 490 € au lieu de 8 000 €.",
-    ideal: "Entreprise établie qui veut un site premium et une présence SEO sérieuse.",
-    examples: "Cabinet d’avocats, architecte, agence de communication, clinique.",
-    pitch: "Le niveau d’une agence parisienne, livré à Strasbourg en 3 semaines pour 2 490€ au lieu de 8 000€.",
+      "Votre projet sort du cadre d’un pack ? On définit ensemble le périmètre exact, les fonctionnalités et le budget — sur devis, sans surprise.",
+    ideal:
+      "Entreprise ou projet avec des besoins spécifiques : boutique en ligne, réservation avancée, espace membre, blog, intégrations métier…",
+    examples: "Boutique e-commerce, plateforme de réservation, site premium multi-pages, espace client.",
+    pitch:
+      "Vous décrivez votre projet, je vous propose une solution et un devis clairs. Rien n’est facturé avant votre accord.",
     featured: false,
-    href: "/offres/pro",
+    custom: true,
+    href: "/offres/sur-mesure",
     included: [
-      "Tout ce qui est dans le Pack Business",
-      "Jusqu’à 15 pages",
-      "Blog avec CMS (publication d’articles SEO)",
-      "Système de réservation avancé (Calendly ou sur mesure simple)",
-      "Animations et micro-interactions (transitions, effets au scroll)",
-      "Optimisation performance : Lighthouse > 90/100",
-      "Rapport SEO initial avec recommandations de mots-clés",
-      "6 révisions incluses",
-      "Support prioritaire 1 mois après livraison (réponse < 24h)",
-      "Formation CMS complète (1h30)",
+      "Cahier des charges défini ensemble, à partir de vos besoins réels",
+      "Design et nombre de pages sur-mesure",
+      "Fonctionnalités avancées possibles : e-commerce, réservation, espace membre, blog…",
+      "Intégrations spécifiques (agenda, paiement, outils métier)",
+      "SEO adapté à votre secteur et à votre zone",
+      "Hébergement sur Vercel inclus",
+      "Devis détaillé et transparent avant tout engagement",
+      "Livraison avec accès complets (Vercel + GitHub)",
     ],
     excluded: [
-      "Application mobile native (iOS / Android)",
-      "Développement sur mesure complexe (devis séparé)",
-      "Rédaction de contenu SEO (articles de blog, fiches produits)",
-      "Maintenance technique après le mois de support offert",
+      "Rien par principe : le périmètre exact est défini ensemble dans le devis",
     ],
   },
 ];
 
 export type Maintenance = {
-  slug: "contenu" | "technique";
+  slug: string;
   name: string;
   price: number;
   priceFormatted: string;
@@ -143,42 +107,23 @@ export type Maintenance = {
 
 export const maintenances: Maintenance[] = [
   {
-    slug: "contenu",
-    name: "Maintenance Contenu",
+    slug: "serenite",
+    name: "Maintenance & Sérénité",
     price: 99,
     priceFormatted: "99",
-    target: "Pour les clients Pack Vitrine (sans CMS)",
-    description: "Sans engagement — résiliation 30 jours par email.",
+    target: "Pour toutes les offres",
+    description: "Optionnelle, sans engagement — résiliation 30 jours par email.",
     included: [
       "Jusqu’à 1h de modifications par mois (textes, images, tarifs, horaires, ajout de section)",
       "Surveillance uptime 24/7 — alerte si le site tombe",
       "Corrections de bugs et anomalies d’affichage",
-      "Mises à jour techniques (dépendances, sécurité)",
+      "Mises à jour techniques (dépendances, sécurité, Vercel)",
+      "Gestion du nom de domaine et des renouvellements",
       "Rapport mensuel d’activité par email",
       "Réponse garantie sous 48h ouvrées",
     ],
     overflow: "Temps supplémentaire au-delà de l’heure incluse : 65 €/h, avec accord préalable.",
-    why: "Sans CMS, chaque changement (nouveau tarif, nouvelle photo, horaire) passe par le développeur. La maintenance garantit un accès rapide à ces modifications pour un forfait prévisible.",
-  },
-  {
-    slug: "technique",
-    name: "Maintenance Technique",
-    price: 69,
-    priceFormatted: "69",
-    target: "Pour les clients Pack Business et Pack Pro (avec CMS Sanity)",
-    description: "Sans engagement — résiliation 30 jours par email.",
-    included: [
-      "Surveillance uptime 24/7",
-      "Corrections de bugs et anomalies d’affichage",
-      "Mises à jour techniques (dépendances, sécurité Sanity, Vercel)",
-      "Support CMS : aide en cas de blocage sur Sanity",
-      "30 minutes de modifications de code par mois",
-      "Gestion du nom de domaine et des renouvellements",
-      "Rapport mensuel d’activité",
-      "Réponse garantie sous 48h ouvrées",
-    ],
-    overflow: "Temps supplémentaire au-delà des 30 minutes de code : 65 €/h, avec accord préalable.",
-    why: "Le client Business / Pro gère son contenu seul via Sanity. La Maintenance Technique couvre tout ce qu’il ne peut pas faire seul : nouvelle section, refonte design, bug, sécurité.",
+    why: "Votre site reste en ligne, à jour et sécurisé sans que vous ayez à y penser. Chaque modification (nouveau tarif, photo, texte, section) est prise en charge dans un forfait mensuel prévisible, avec un temps de réponse garanti.",
   },
 ];
 
@@ -187,17 +132,23 @@ export function getOffer(slug: string): Offer | undefined {
 }
 
 export function buildOfferJsonLd(offer: Offer) {
-  return {
+  const base = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: offer.name,
     provider: { "@type": "LocalBusiness", name: "PrismaWeb" },
     description: offer.pitch,
+  };
+  // Une offre sur-mesure n'a pas de prix fixe : on n'expose pas de tarif erroné.
+  if (offer.custom) return base;
+  return {
+    ...base,
     offers: { "@type": "Offer", price: offer.price, priceCurrency: "EUR" },
   } as const;
 }
 
-/** Délais lisibles, dérivés de la source de vérité `offers`. */
+/** Délais lisibles, dérivés des offres à prix fixe (les seules avec un délai garanti). */
 export const delaysSummary = offers
+  .filter((o) => !o.custom)
   .map((o) => `${o.delay} pour le ${o.name}`)
   .join(", ");

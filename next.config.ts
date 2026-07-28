@@ -55,7 +55,10 @@ const nextConfig: NextConfig = {
     return [
       // Anciennes URLs des offres (avant refonte mai 2026) — 301 vers les nouvelles.
       { source: "/offres/essentiel", destination: "/offres/vitrine", permanent: true },
-      { source: "/offres/premium", destination: "/offres/pro", permanent: true },
+      { source: "/offres/premium", destination: "/offres", permanent: true },
+      // Packs Business & Pro retirés (juillet 2026) — 301 vers la page Offres.
+      { source: "/offres/business", destination: "/offres", permanent: true },
+      { source: "/offres/pro", destination: "/offres", permanent: true },
     ];
   },
 };

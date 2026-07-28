@@ -1,7 +1,7 @@
 /**
  * Source de vérité de la démo « Atelier Vauban ».
  *
- * Cabinet d'architecture FICTIF servant à illustrer l'offre Pack Pro de
+ * Cabinet d'architecture FICTIF servant à illustrer une offre sur-mesure de
  * PrismaWeb (multi-pages, journal/blog, prise de RDV, animations). Toutes les
  * données — projets, articles, équipe — sont inventées. Les images proviennent
  * de picsum.photos (seeds déterministes pour rester stables entre les builds).

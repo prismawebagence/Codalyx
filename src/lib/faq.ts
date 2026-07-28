@@ -11,7 +11,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Combien de temps faut-il pour créer mon site ?",
     answer:
-      "Le délai dépend de la formule : 5 à 7 jours ouvrés pour le Pack Vitrine, 10 à 14 jours pour le Pack Business, 21 à 30 jours pour le Pack Pro. Ces délais incluent les phases de maquette, validation et développement.",
+      "Le Pack Vitrine est livré en 5 à 7 jours ouvrés. Pour un projet sur-mesure, le délai dépend du périmètre et est précisé dans le devis. Ces délais incluent les phases de maquette, validation et développement.",
   },
   {
     question: "Est-ce que je suis propriétaire de mon site ?",
@@ -21,12 +21,12 @@ export const faqs: FaqItem[] = [
   {
     question: "La maintenance est-elle obligatoire ?",
     answer:
-      "Non. La Maintenance Contenu (99 €/mois, pour le Pack Vitrine) et la Maintenance Technique (69 €/mois, pour les Packs Business et Pro) sont optionnelles, sans engagement, résiliables avec un préavis de 30 jours par email.",
+      "Non. La Maintenance & Sérénité (99 €/mois), commune à toutes les offres, est optionnelle, sans engagement, résiliable avec un préavis de 30 jours par email.",
   },
   {
     question: "Combien coûte une modification après livraison ?",
     answer:
-      "Avec un Pack Business ou Pro, vous modifiez vous-même textes et images via le CMS Sanity. Pour les modifications de code (nouvelle section, design) ou pour les clients Vitrine, comptez 65 €/h hors forfait, ou utilisez la maintenance qui inclut un quota mensuel.",
+      "Comptez 65 €/h hors forfait pour toute modification après livraison (nouveau texte, image, section), ou souscrivez une maintenance qui inclut un quota mensuel de modifications. Si votre projet sur-mesure intègre un espace de gestion de contenu, vous pouvez modifier vos textes et images vous-même.",
   },
   {
     question: "L’hébergement est-il inclus ?",
@@ -36,7 +36,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Le site sera-t-il bien référencé sur Google ?",
     answer:
-      "Chaque site applique les bonnes pratiques SEO : structure technique optimisée, vitesse, balises méta, données structurées. Le Pack Business inclut un SEO avancé, et le Pack Pro un rapport SEO initial avec recommandations de mots-clés.",
+      "Chaque site applique les bonnes pratiques SEO : structure technique optimisée, vitesse, balises méta, données structurées. Sur un projet sur-mesure, on peut aller plus loin : SEO avancé, rapport de mots-clés et blog optimisé selon vos objectifs.",
   },
 ];
 

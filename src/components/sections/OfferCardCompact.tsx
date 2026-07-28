@@ -53,14 +53,24 @@ export default function OfferCardCompact({
       </header>
 
       <div className="mt-6 border-t border-[#E4E4E7] pt-6">
-        <div className="flex items-baseline gap-2">
-          <span className="font-heading text-5xl font-bold text-[#0A0A0A]">
-            {offer.priceFormatted}
-          </span>
-          <span className="text-xl text-[#0A0A0A]">&euro;</span>
-        </div>
+        {offer.custom ? (
+          <div className="flex items-baseline gap-2">
+            <span className="font-heading text-4xl font-bold text-[#0A0A0A]">
+              Sur devis
+            </span>
+          </div>
+        ) : (
+          <div className="flex items-baseline gap-2">
+            <span className="font-heading text-5xl font-bold text-[#0A0A0A]">
+              {offer.priceFormatted}
+            </span>
+            <span className="text-xl text-[#0A0A0A]">&euro;</span>
+          </div>
+        )}
         <p className="mt-1 text-xs text-[#71717A]">
-          Net de TVA · prix fixe, pas de surcoût
+          {offer.custom
+            ? "Tarif établi selon votre projet"
+            : "Net de TVA · prix fixe, pas de surcoût"}
         </p>
 
         <dl className="mt-5 space-y-2.5 text-sm">
@@ -70,7 +80,11 @@ export default function OfferCardCompact({
           </div>
           <div className="flex items-start gap-2.5">
             <Wallet className="mt-0.5 size-4 shrink-0 text-[#FF6B2C]" />
-            <span className="text-[#52525B]">Acompte 50 % · solde à la livraison</span>
+            <span className="text-[#52525B]">
+              {offer.custom
+                ? "Devis gratuit, sans engagement"
+                : "Acompte 50 % · solde à la livraison"}
+            </span>
           </div>
         </dl>
       </div>
@@ -135,21 +149,25 @@ export default function OfferCardCompact({
                     <div className="mt-6 grid gap-4 sm:grid-cols-3">
                       <div>
                         <div className="font-heading text-2xl font-bold text-[#0A0A0A]">
-                          {offer.priceFormatted}&nbsp;&euro;
+                          {offer.custom ? "Sur devis" : <>{offer.priceFormatted}&nbsp;&euro;</>}
                         </div>
-                        <p className="text-[11px] text-[#71717A]">Net de TVA</p>
+                        <p className="text-[11px] text-[#71717A]">
+                          {offer.custom ? "Selon le projet" : "Net de TVA"}
+                        </p>
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5 text-sm font-medium text-[#0A0A0A]">
                           <Clock className="size-3.5 text-[#FF6B2C]" />
                           {offer.delay}
                         </div>
-                        <p className="text-[11px] text-[#71717A]">Délai garanti</p>
+                        <p className="text-[11px] text-[#71717A]">
+                          {offer.custom ? "Délai selon périmètre" : "Délai garanti"}
+                        </p>
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5 text-sm font-medium text-[#0A0A0A]">
                           <Wallet className="size-3.5 text-[#FF6B2C]" />
-                          50 % / 50 %
+                          {offer.custom ? "Sur mesure" : "50 % / 50 %"}
                         </div>
                         <p className="text-[11px] text-[#71717A]">{offer.payment}</p>
                       </div>

@@ -16,12 +16,12 @@ const articles: { title: string; content: string }[] = [
   {
     title: "Article 2 — Prix et modalités de paiement",
     content:
-      "Les prix sont indiqués en euros nets de TVA (TVA non applicable, article 293 B du Code Général des Impôts). Le paiement s’effectue en deux temps : 50 % d’acompte à la signature du devis (non remboursable après démarrage des travaux), 50 % à la livraison avant mise en ligne. Les abonnements de maintenance — Maintenance Contenu 99 €/mois et Maintenance Technique 69 €/mois — sont prélevés mensuellement par carte ou prélèvement SEPA. Tout retard de paiement entraîne l’application de pénalités au taux légal en vigueur, ainsi qu’une indemnité forfaitaire de 40 € pour frais de recouvrement (article L441-10 du Code de commerce).",
+      "Les prix sont indiqués en euros nets de TVA (TVA non applicable, article 293 B du Code Général des Impôts). Le paiement s’effectue en deux temps : 50 % d’acompte à la signature du devis (non remboursable après démarrage des travaux), 50 % à la livraison avant mise en ligne. L’abonnement de maintenance — Maintenance & Sérénité 99 €/mois — est prélevé mensuellement par carte ou prélèvement SEPA. Tout retard de paiement entraîne l’application de pénalités au taux légal en vigueur, ainsi qu’une indemnité forfaitaire de 40 € pour frais de recouvrement (article L441-10 du Code de commerce).",
   },
   {
     title: "Article 3 — Délais de livraison",
     content:
-      "Les délais de livraison sont indicatifs : 5 à 7 jours ouvrés pour le Pack Vitrine, 10 à 14 jours pour le Pack Business, 21 à 30 jours pour le Pack Pro. Ces délais courent à compter de la réception de l’acompte et de l’ensemble des éléments nécessaires (textes, images, logo, accès). Tout retard imputable au Client dans la fourniture des éléments prolonge d’autant le délai de livraison.",
+      "Les délais de livraison sont indicatifs : 5 à 7 jours ouvrés pour le Pack Vitrine ; pour une prestation sur-mesure, le délai est défini dans le devis en fonction du périmètre. Ces délais courent à compter de la réception de l’acompte et de l’ensemble des éléments nécessaires (textes, images, logo, accès). Tout retard imputable au Client dans la fourniture des éléments prolonge d’autant le délai de livraison.",
   },
   {
     title: "Article 4 — Révisions et modifications",
@@ -31,7 +31,7 @@ const articles: { title: string; content: string }[] = [
   {
     title: "Article 5 — Hébergement et maintenance",
     content:
-      "L’hébergement sur Vercel est inclus à vie dans le prix de création du site, dans la limite des plans gratuits Vercel. Le nom de domaine reste à la charge du Client (≈ 10–15 €/an chez le registrar de son choix). Les abonnements de maintenance sont optionnels et sans engagement. La Maintenance Contenu (99 €/mois) s’adresse aux clients Pack Vitrine et inclut jusqu’à 1 h de modifications par mois, surveillance uptime, corrections de bugs et mises à jour techniques. La Maintenance Technique (69 €/mois) s’adresse aux clients Pack Business et Pack Pro et inclut 30 minutes de modifications de code par mois, support CMS Sanity, surveillance et mises à jour. Le détail complet figure sur la page Offres.",
+      "L’hébergement sur Vercel est inclus à vie dans le prix de création du site, dans la limite des plans gratuits Vercel. Le nom de domaine reste à la charge du Client (≈ 10–15 €/an chez le registrar de son choix). L’abonnement de maintenance est optionnel et sans engagement. La Maintenance & Sérénité (99 €/mois), commune à toutes les offres, inclut jusqu’à 1 h de modifications par mois, surveillance uptime, corrections de bugs, mises à jour techniques et gestion du nom de domaine. Le détail complet figure sur la page Offres.",
   },
   {
     title: "Article 6 — Résiliation",
@@ -61,7 +61,7 @@ const articles: { title: string; content: string }[] = [
   {
     title: "Article 11 — Responsabilité",
     content:
-      "Le Prestataire est tenu d’une obligation de moyens et s’engage à mettre en œuvre tout le soin nécessaire à la qualité et à la disponibilité du site. Sa responsabilité ne saurait être engagée en cas de force majeure, de fait d’un tiers (notamment indisponibilité des services d’hébergement Vercel, du registrar de domaine ou du CMS Sanity), de mauvaise utilisation du site par le Client ou de contenus publiés par celui-ci. En tout état de cause, et sauf faute lourde ou dolosive, la responsabilité totale du Prestataire au titre du contrat est expressément plafonnée au montant net effectivement payé par le Client pour la prestation concernée. Le Prestataire ne saurait être tenu responsable des dommages indirects (perte de chiffre d’affaires, de clientèle, de données ou d’image).",
+      "Le Prestataire est tenu d’une obligation de moyens et s’engage à mettre en œuvre tout le soin nécessaire à la qualité et à la disponibilité du site. Sa responsabilité ne saurait être engagée en cas de force majeure, de fait d’un tiers (notamment indisponibilité des services d’hébergement Vercel ou du registrar de domaine), de mauvaise utilisation du site par le Client ou de contenus publiés par celui-ci. En tout état de cause, et sauf faute lourde ou dolosive, la responsabilité totale du Prestataire au titre du contrat est expressément plafonnée au montant net effectivement payé par le Client pour la prestation concernée. Le Prestataire ne saurait être tenu responsable des dommages indirects (perte de chiffre d’affaires, de clientèle, de données ou d’image).",
   },
   {
     title: "Article 12 — Données personnelles",

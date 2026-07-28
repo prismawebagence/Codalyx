@@ -37,6 +37,17 @@ export const contactFormSchema = z.object({
 
 type ContactFormData = z.infer<typeof contactFormSchema>;
 
+// Source unique des choix « Type de projet » : alimente les items du menu
+// ET la traduction valeur technique → libellé affiché dans le champ.
+const projectOptions = [
+  { value: "vitrine", label: "Pack Vitrine — 790 € net" },
+  { value: "sur-mesure", label: "Offre sur-mesure — sur devis" },
+  { value: "maintenance", label: "Maintenance seule" },
+  { value: "autre", label: "Autre / je ne sais pas encore" },
+] as const;
+
+const PROJECT_PLACEHOLDER = "Choisir une formule";
+
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -162,15 +173,23 @@ export default function ContactForm() {
         <div className="space-y-2">
           <Label htmlFor="projectType">Type de projet *</Label>
           <Select onValueChange={(v: string | null) => { if (v) setValue("projectType", v); }}>
-            <SelectTrigger className={errors.projectType ? "border-red-400" : ""}>
-              <SelectValue placeholder="Choisir une formule" />
+            <SelectTrigger className={`w-full ${errors.projectType ? "border-red-400" : ""}`}>
+              <SelectValue placeholder={PROJECT_PLACEHOLDER}>
+                {(value: string | null) =>
+                  projectOptions.find((o) => o.value === value)?.label ??
+                  PROJECT_PLACEHOLDER
+                }
+              </SelectValue>
             </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="vitrine">Pack Vitrine (790 &euro;)</SelectItem>
-              <SelectItem value="business">Pack Business (1 490 &euro;)</SelectItem>
-              <SelectItem value="pro">Pack Pro (2 490 &euro;)</SelectItem>
-              <SelectItem value="maintenance">Maintenance seule</SelectItem>
-              <SelectItem value="autre">Autre / Je ne sais pas encore</SelectItem>
+            <SelectContent
+              alignItemWithTrigger={false}
+              className="w-auto min-w-[16rem]"
+            >
+              {projectOptions.map((o) => (
+                <SelectItem key={o.value} value={o.value}>
+                  {o.label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
           {errors.projectType && (

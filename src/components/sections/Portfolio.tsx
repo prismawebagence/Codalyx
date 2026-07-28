@@ -37,7 +37,7 @@ const projects: Project[] = [
   },
   {
     name: "Atelier Vauban — Cabinet d’architecture",
-    type: "Pack Pro · Multi-pages, blog & RDV",
+    type: "Sur-mesure · Multi-pages, blog & RDV",
     description:
       "Démo en ligne : cabinet d’architecture fictif à Strasbourg — projets filtrables, fiches détaillées, journal (blog) et prise de rendez-vous en ligne. Le niveau d’une agence parisienne.",
     gradient: "from-[#1A1815] to-[#A23E22]",

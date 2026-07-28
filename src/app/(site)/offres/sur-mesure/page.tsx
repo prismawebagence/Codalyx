@@ -3,18 +3,18 @@ import OfferDetail from "@/components/sections/OfferDetail";
 import { buildOfferJsonLd, getOffer } from "@/lib/offers";
 import { OG_IMAGE, buildBreadcrumbJsonLd } from "@/lib/seo";
 
-const offer = getOffer("business")!;
+const offer = getOffer("sur-mesure")!;
 
 export const metadata: Metadata = {
-  title: `${offer.name} — Site CMS à Strasbourg | PrismaWeb`,
+  title: "Site internet sur-mesure à Strasbourg | PrismaWeb",
   description:
-    "Site jusqu’à 8 pages avec CMS Sanity : gérez textes et photos depuis votre téléphone. Optimisé SEO local à Strasbourg, livré en 10 à 14 jours. 1 490 € net.",
-  alternates: { canonical: "/offres/business" },
+    "Un projet web spécifique — e-commerce, réservation, espace membre, blog ? On définit ensemble le périmètre et le devis. Sur-mesure, sans surprise, à Strasbourg.",
+  alternates: { canonical: "/offres/sur-mesure" },
   openGraph: {
-    title: "Site Business avec CMS à Strasbourg — 1 490 € net | PrismaWeb",
+    title: "Site internet sur-mesure à Strasbourg | PrismaWeb",
     description:
-      "Site jusqu’à 8 pages avec CMS Sanity intégré : modifiez vos contenus depuis votre téléphone. Livré en 10 à 14 jours. 1 490 € net.",
-    url: "https://prismaweb.fr/offres/business",
+      "Boutique en ligne, réservation avancée, espace membre… On construit votre site autour de votre besoin. Devis clair avant tout engagement.",
+    url: "https://prismaweb.fr/offres/sur-mesure",
     type: "website",
     images: OG_IMAGE,
   },
@@ -27,7 +27,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: offer.name, url: offer.href },
 ]);
 
-export default function BusinessPage() {
+export default function SurMesurePage() {
   return (
     <>
       <script

@@ -28,7 +28,7 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   title: "Atelier Vauban — Architecture & Territoire à Strasbourg · Démo PrismaWeb",
   description:
-    "Cabinet d'architecture fictif à Strasbourg. Site de démonstration créé par PrismaWeb pour illustrer l'offre Pack Pro : multi-pages, journal, prise de rendez-vous et animations.",
+    "Cabinet d'architecture fictif à Strasbourg. Site de démonstration créé par PrismaWeb pour illustrer une offre sur-mesure : multi-pages, journal, prise de rendez-vous et animations.",
   robots: { index: false, follow: false },
 };
 

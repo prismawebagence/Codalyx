@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 /**
- * Module de prise de rendez-vous de l'Atelier Vauban (démo Pack Pro).
+ * Module de prise de rendez-vous de l'Atelier Vauban (démo sur-mesure).
  *
  * Flux en 4 étapes : nature du projet → date → créneau → coordonnées.
  * Les créneaux occupés sont générés de façon déterministe (hash date+slot)

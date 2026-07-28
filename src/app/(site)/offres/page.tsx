@@ -10,12 +10,12 @@ import { faqJsonLd } from "@/lib/faq";
 export const metadata: Metadata = {
   title: "Offres & tarifs — sites internet à Strasbourg | PrismaWeb",
   description:
-    "Trois packs clairs pour votre site à Strasbourg : Vitrine 790 €, Business 1 490 €, Pro 2 490 €. Prix nets de TVA, délais annoncés, sans surprise.",
+    "Un Pack Vitrine clé en main à 790 € et une offre sur-mesure sur devis pour votre site à Strasbourg. Prix nets de TVA, délais annoncés, sans surprise.",
   alternates: { canonical: "/offres" },
   openGraph: {
     title: "Offres & tarifs — sites internet à Strasbourg | PrismaWeb",
     description:
-      "Trois packs transparents : Vitrine 790 €, Business 1 490 €, Pro 2 490 €. Prix nets, délais annoncés, propriété totale de votre site.",
+      "Pack Vitrine à 790 € net et offre sur-mesure sur devis. Prix nets, délais annoncés, propriété totale de votre site.",
     url: "https://prismaweb.fr/offres",
     type: "website",
     images: OG_IMAGE,
@@ -31,11 +31,16 @@ const jsonLd = {
     name: offer.name,
     description: offer.pitch,
     provider: { "@type": "LocalBusiness", name: "PrismaWeb" },
-    offers: {
-      "@type": "Offer",
-      price: offer.price,
-      priceCurrency: "EUR",
-    },
+    // Pas de prix exposé pour l'offre sur-mesure (tarif sur devis).
+    ...(offer.custom
+      ? {}
+      : {
+          offers: {
+            "@type": "Offer",
+            price: offer.price,
+            priceCurrency: "EUR",
+          },
+        }),
   })),
 };
 
@@ -61,7 +66,7 @@ export default function OffresPage() {
             Des prix nets, sans surprise.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-[#52525B] leading-relaxed">
-            Trois packs pour la création, deux maintenances au choix. Chaque montant est&nbsp;
+            Un pack clé en main et une offre sur-mesure, plus une maintenance en option. Chaque montant fixe est&nbsp;
             <span className="text-[#0A0A0A] font-medium">net de TVA</span>, et chaque délai est tenu.
           </p>
           <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 py-1.5 text-xs text-[#71717A]">
@@ -74,7 +79,7 @@ export default function OffresPage() {
       {/* PACKS — 3 cartes asymétriques */}
       <section id="packs" className="pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
             {offers.map((offer) => (
               <OfferCardCompact key={offer.slug} offer={offer} />
             ))}
@@ -93,14 +98,14 @@ export default function OffresPage() {
               Maintenance
             </span>
             <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-[#0A0A0A] md:text-4xl">
-              Une fois en ligne, deux façons d’être tranquille.
+              Une fois en ligne, une formule pour être tranquille.
             </h2>
             <p className="mt-3 text-[#52525B] leading-relaxed">
-              Optionnelle, sans engagement, résiliable avec 30 jours de préavis. Vous choisissez celle adaptée à votre pack.
+              Optionnelle, sans engagement, résiliable avec 30 jours de préavis. Une seule maintenance, valable pour toutes les offres.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-12 mx-auto max-w-xl">
             {maintenances.map((m) => (
               <article
                 key={m.slug}
@@ -174,7 +179,9 @@ export default function OffresPage() {
                 {offers.map((o) => (
                   <tr key={o.slug}>
                     <td className="px-5 py-4 font-medium text-[#0A0A0A]">{o.name}</td>
-                    <td className="px-5 py-4 text-right font-mono text-[#0A0A0A]">{o.priceFormatted} €</td>
+                    <td className="px-5 py-4 text-right font-mono text-[#0A0A0A]">
+                      {o.custom ? o.priceFormatted : `${o.priceFormatted} €`}
+                    </td>
                     <td className="hidden px-5 py-4 text-[#52525B] sm:table-cell">{o.delay}</td>
                     <td className="hidden px-5 py-4 text-[#71717A] md:table-cell">{o.examples}</td>
                   </tr>

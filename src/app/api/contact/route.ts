@@ -33,7 +33,7 @@ const contactSchema = z.object({
     .regex(/^(\+33|0)[1-9](\d{2}){4}$/u)
     .or(z.literal(""))
     .optional(),
-  projectType: z.enum(["vitrine", "business", "pro", "maintenance", "autre"]),
+  projectType: z.enum(["vitrine", "sur-mesure", "maintenance", "autre"]),
   message: z.string().min(10).max(5_000),
   // Honeypot — un bot rempli ce champ, un humain non.
   website: z.string().max(0).optional().or(z.literal("")),

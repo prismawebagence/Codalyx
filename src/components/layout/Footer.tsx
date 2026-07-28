@@ -3,8 +3,7 @@ import { LogoMark } from "@/components/shared/LogoMark";
 
 const serviceLinks = [
   { href: "/offres/vitrine", label: "Pack Vitrine" },
-  { href: "/offres/business", label: "Pack Business" },
-  { href: "/offres/pro", label: "Pack Pro" },
+  { href: "/offres/sur-mesure", label: "Offre Sur-Mesure" },
   { href: "/offres#maintenance", label: "Maintenance" },
 ];
 

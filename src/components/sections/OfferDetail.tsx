@@ -4,10 +4,8 @@ import type { Offer } from "@/lib/offers";
 import { maintenances } from "@/lib/offers";
 
 export default function OfferDetail({ offer }: { offer: Offer }) {
-  const maintenance =
-    offer.slug === "vitrine"
-      ? maintenances.find((m) => m.slug === "contenu")!
-      : maintenances.find((m) => m.slug === "technique")!;
+  // Une seule maintenance, commune à toutes les offres.
+  const maintenance = maintenances[0];
 
   return (
     <section className="pt-32 pb-24">
@@ -43,21 +41,25 @@ export default function OfferDetail({ offer }: { offer: Offer }) {
           <div className="mt-10 grid gap-6 sm:grid-cols-3 sm:gap-4 border-y border-[#E4E4E7] py-8">
             <div>
               <div className="font-heading text-4xl font-bold text-[#0A0A0A]">
-                {offer.priceFormatted}&nbsp;&euro;
+                {offer.custom ? "Sur devis" : <>{offer.priceFormatted}&nbsp;&euro;</>}
               </div>
-              <p className="mt-1 text-xs text-[#71717A]">Net de TVA — prix fixe</p>
+              <p className="mt-1 text-xs text-[#71717A]">
+                {offer.custom ? "Tarif établi selon votre projet" : "Net de TVA — prix fixe"}
+              </p>
             </div>
             <div>
               <div className="flex items-center gap-2 text-[#0A0A0A]">
                 <Clock className="size-4 text-[#FF6B2C]" />
                 <span className="font-medium">{offer.delay}</span>
               </div>
-              <p className="mt-1 text-xs text-[#71717A]">Délai garanti</p>
+              <p className="mt-1 text-xs text-[#71717A]">
+                {offer.custom ? "Délai selon périmètre" : "Délai garanti"}
+              </p>
             </div>
             <div>
               <div className="flex items-center gap-2 text-[#0A0A0A]">
                 <Wallet className="size-4 text-[#FF6B2C]" />
-                <span className="font-medium">50% / 50%</span>
+                <span className="font-medium">{offer.custom ? "Sur mesure" : "50% / 50%"}</span>
               </div>
               <p className="mt-1 text-xs text-[#71717A]">{offer.payment}</p>
             </div>
