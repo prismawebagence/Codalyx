@@ -21,12 +21,11 @@ const jsonLd = {
   email: "contact@prismaweb.fr",
   // Fiche Google Business Profile — relie officiellement le site à l'établissement Google.
   sameAs: ["https://share.google/S5NZhTrLJDF5s2HPZ"],
-  // Adresse non publique (activité exercée à domicile) — on déclare la ville
-  // et la zone d'intervention plutôt qu'une rue précise.
+  // Adresse volontairement masquée (activité à domicile / zone de service) —
+  // on déclare la ville et la zone d'intervention, sans rue ni code postal.
   address: {
     "@type": "PostalAddress",
     addressLocality: "Strasbourg",
-    postalCode: "67000",
     addressRegion: "Grand Est",
     addressCountry: "FR",
   },
@@ -61,8 +60,8 @@ const jsonLd = {
       "@type": "Offer",
       name: offer.name,
       description: offer.pitch,
-      price: offer.price,
-      priceCurrency: "EUR",
+      // Offre sur-mesure : prix sur devis, on n'expose pas de tarif (0 €) erroné.
+      ...(offer.custom ? {} : { price: offer.price, priceCurrency: "EUR" }),
       url: `https://prismaweb.fr${offer.href}`,
       category: "Création de site internet",
     })),

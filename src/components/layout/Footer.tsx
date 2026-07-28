@@ -44,9 +44,9 @@ export function Footer() {
               internet performants et sur-mesure pour les entreprises en Alsace.
             </p>
             <address className="mt-4 text-sm not-italic leading-relaxed text-white/50">
-              3 Rue Relinde
+              Strasbourg &amp; Bas-Rhin
               <br />
-              67200 Strasbourg
+              Intervention dans toute l&apos;Alsace
             </address>
           </div>
 

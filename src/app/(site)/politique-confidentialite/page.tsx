@@ -56,7 +56,7 @@ export default function PolitiqueConfidentialite() {
             Vos droits
           </h2>
           <p className="mt-3 text-[#6B7280] leading-relaxed">
-            Conformément au RGPD, vous disposez des droits suivants : droit d&apos;accès, de rectification, d&apos;effacement, de limitation du traitement, de portabilité des données et d&apos;opposition. Pour exercer ces droits, contactez-nous par e-mail à contact@prismaweb.fr ou par courrier à l&apos;adresse : PrismaWeb, 3 Rue Relinde, 67200 Strasbourg.
+            Conformément au RGPD, vous disposez des droits suivants : droit d&apos;accès, de rectification, d&apos;effacement, de limitation du traitement, de portabilité des données et d&apos;opposition. Pour exercer ces droits, contactez-nous par e-mail à contact@prismaweb.fr.
           </p>
         </div>
 

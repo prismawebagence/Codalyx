@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 const contactInfo = [
   {
     icon: MapPin,
-    label: "Adresse",
-    value: "3 Rue Relinde\n67200 Strasbourg",
+    label: "Zone d'intervention",
+    value: "Strasbourg & toute l'Alsace",
   },
   {
     icon: Phone,

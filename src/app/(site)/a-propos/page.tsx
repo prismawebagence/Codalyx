@@ -116,7 +116,7 @@ export default function AProposPage() {
               Ancrés à Strasbourg
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-[#6B7280]">
-              Notre bureau est situé au 3 Rue Relinde, à Strasbourg. Nous intervenons dans toute l&apos;Alsace et le Grand Est,
+              Nous sommes basés à Strasbourg et intervenons dans toute l&apos;Alsace et le Grand Est,
               et travaillons également à distance avec des clients dans toute la
               France.
             </p>

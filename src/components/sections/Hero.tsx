@@ -1,11 +1,12 @@
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useReducedMotion, type Variants } from "framer-motion";
 import { Calendar } from "lucide-react";
 import BookingCTA from "@/components/shared/BookingCTA";
 
-const titleWords = ["Votre", "site", "web,", "votre", "meilleur", "commercial"];
+const titleWords = ["Votre", "site", "internet", "à", "Strasbourg,", "votre", "meilleur", "commercial"];
 
 const wordVariants: Variants = {
   hidden: { opacity: 0, y: 20, filter: "blur(8px)" },
@@ -106,17 +107,20 @@ export default function Hero() {
             </motion.p>
             <h1 className="font-heading text-4xl font-semibold leading-[1.1] tracking-tight text-[#0A0A0A] sm:text-5xl lg:text-6xl">
               {titleWords.map((word, i) => (
-                <motion.span
-                  key={i}
-                  className="mr-[0.3em] inline-block"
-                  variants={wordVariants}
-                  initial="hidden"
-                  animate="visible"
-                  custom={i}
-                >
-                  {word}
-                  {i === 2 && <br />}
-                </motion.span>
+                <Fragment key={i}>
+                  <motion.span
+                    className="inline-block"
+                    variants={wordVariants}
+                    initial="hidden"
+                    animate="visible"
+                    custom={i}
+                  >
+                    {word}
+                  </motion.span>
+                  {/* Vrai espace texte entre les mots (SEO + lecteurs d'écran) ;
+                      saut de ligne après « Strasbourg, ». */}
+                  {i === 4 ? <br /> : i < titleWords.length - 1 ? " " : null}
+                </Fragment>
               ))}
             </h1>
 
