@@ -1,0 +1,39 @@
+# Prévient sur WhatsApp dès que l'agent hebdo ouvre une PR d'article à valider.
+name: Article à valider
+
+on:
+  pull_request:
+    types: [opened, reopened]
+    branches: [master]
+
+jobs:
+  notify:
+    if: startsWith(github.head_ref, 'article/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/seo/lib
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Titre et lien passés par variables d'environnement (jamais insérés
+      # directement dans le script) pour éviter toute injection de commande.
+      - name: Message WhatsApp
+        env:
+          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          node --input-type=module -e '
+            import { sendWhatsApp } from "./scripts/seo/lib/whatsapp.mjs";
+            await sendWhatsApp(
+              `*📝 Nouvel article prêt à relire*\n${process.env.PR_TITLE}\n\n${process.env.PR_URL}\n\n` +
+              `Aperçu Vercel dans les commentaires de la PR. Pour publier : bouton « Merge ». ` +
+              `Attends que le check « SEO garde-fou » soit vert ✅.`
+            );
+          '

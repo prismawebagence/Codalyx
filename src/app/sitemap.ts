@@ -23,7 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articles,
     { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/mentions-legales`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/cgv`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    // /cgv volontairement absent : page en noindex (un sitemap ne liste que
+    // des pages à indexer, sinon Search Console remonte une incohérence).
     { url: `${baseUrl}/politique-confidentialite`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 }

@@ -1,0 +1,36 @@
+# Rapport SEO hebdo envoyé sur WhatsApp, chaque lundi à 8 h (heure de Paris en hiver).
+# Secrets à créer dans GitHub → Settings → Secrets and variables → Actions :
+#   CALLMEBOT_PHONE, CALLMEBOT_APIKEY            (obligatoires pour WhatsApp)
+#   GSC_SERVICE_ACCOUNT_JSON, PSI_API_KEY        (optionnels mais recommandés)
+# Voir docs/seo-automatisation.md.
+name: SEO rapport hebdo
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Audit + envoi WhatsApp
+        run: npm run seo:report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          PSI_API_KEY: ${{ secrets.PSI_API_KEY }}

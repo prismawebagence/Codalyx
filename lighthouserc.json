@@ -1,0 +1,31 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "http://localhost:3000/",
+        "http://localhost:3000/offres",
+        "http://localhost:3000/blog",
+        "http://localhost:3000/contact"
+      ],
+      "numberOfRuns": 1,
+      "settings": { "chromeFlags": "--no-sandbox" }
+    },
+    "assert": {
+      "assertions": {
+        "categories:seo": ["warn", { "minScore": 0.9 }],
+        "categories:accessibility": ["warn", { "minScore": 0.9 }],
+        "categories:best-practices": ["warn", { "minScore": 0.9 }],
+        "categories:performance": ["warn", { "minScore": 0.7 }],
+        "document-title": "error",
+        "meta-description": "error",
+        "http-status-code": "error",
+        "is-crawlable": "error",
+        "crawlable-anchors": "error",
+        "image-alt": "error",
+        "link-text": "warn",
+        "html-has-lang": "error"
+      }
+    },
+    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+  }
+}

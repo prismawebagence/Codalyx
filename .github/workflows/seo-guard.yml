@@ -1,0 +1,61 @@
+# Garde-fou SEO : à chaque push / Pull Request sur master, on construit le site,
+# on le lance, puis on vérifie chaque page du sitemap + Lighthouse.
+# Une croix rouge ❌ sur la PR = ne pas merger tant que ce n'est pas corrigé.
+name: SEO garde-fou
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: seo-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Articles de blog (posts.ts)
+        run: npm run seo:posts
+
+      - name: Build
+        run: npm run build
+
+      - name: Démarrer le site
+        run: |
+          npm run start > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/sitemap.xml > /dev/null && exit 0
+            sleep 1
+          done
+          cat server.log
+          exit 1
+
+      - name: Audit on-page de toutes les pages du sitemap
+        run: npm run seo:site
+
+      - name: Lighthouse (SEO, accessibilité, perf)
+        run: npx --yes @lhci/cli@0.15 autorun
+
+      - name: Rapports Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: .lighthouseci
+          if-no-files-found: ignore

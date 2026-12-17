@@ -6,7 +6,10 @@
     "dev": "cross-env NODE_OPTIONS=--use-system-ca next dev",
     "build": "cross-env NODE_OPTIONS=--use-system-ca next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seo:posts": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seo/check-posts.mjs",
+    "seo:site": "node scripts/seo/check-site.mjs",
+    "seo:report": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seo/weekly-report.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",
