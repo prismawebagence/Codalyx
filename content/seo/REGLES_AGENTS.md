@@ -40,6 +40,9 @@ et le haut de `content/seo/journal.md` (ce qui a été fait récemment).
   liens massifs, faux avis, avis incités par une récompense, pages satellites
   (doorway), contenu généré en masse, texte caché, cloaking, bourrage de mots-clés.
 - Marquer en JSON-LD des avis/notes sur sa propre entreprise (avis « auto-proclamés »).
+- Utiliser une action d'écriture de Windsor.ai (posts Google, réponses aux avis,
+  modification de la fiche) : Windsor sert uniquement à LIRE les données, et seul le
+  Sous-Directeur l'interroge.
 - Toucher à `.env*`, aux secrets, à `.github/workflows/`, à `scripts/` (sauf mission explicite).
 
 ## Format de ton rapport (obligatoire, c'est ce que lit le Sous-Directeur)

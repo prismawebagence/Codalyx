@@ -26,5 +26,10 @@ Tu n'as **pas accès** à la fiche : tu prépares, le propriétaire publie.
    sur les requêtes locales cibles (local pack).
 - Skills utiles si présents : `claude-seo:seo-local`, `claude-seo:seo-maps`.
 
+## Données de la fiche (Windsor.ai)
+Ton brief contient les indicateurs réels de la fiche Google (vues, clics vers le site,
+appels, itinéraires) : appuie ton audit dessus et compare avec le passage précédent.
+Tu ne modifies jamais la fiche : toute action reste une tâche pour le propriétaire.
+
 ## Périmètre d'écriture
 Aucun fichier. Tout va en « Tâches pour le propriétaire », avec les textes complets.

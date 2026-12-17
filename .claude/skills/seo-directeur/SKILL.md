@@ -38,10 +38,38 @@ rotation), ou une liste d'agents à lancer (ex. `seo-technique geo-visibilite-ia
 - Mode du jour : **audit complet** si on est le 1er lundi du mois (jour ≤ 7)
   ou si l'argument est `audit` ; sinon **rotation**.
 
-### 2. Lancer l'analyste (toujours, en premier)
-Agent `seo-analyste`. Ses signaux décident en partie de la suite.
+### 2. Lire les données Google via Windsor.ai (toi seul)
+Le connecteur **Windsor.ai** (outils `get_connectors`, `get_fields`, `get_data`…)
+est réservé au Sous-Directeur : les agents spécialistes n'y ont pas accès, tu
+leur transmets les chiffres utiles dans leur brief. **Lecture seule** : n'utilise
+jamais d'action d'écriture (posts, réponses aux avis, modification de la fiche).
 
-### 3. Composer l'équipe de la semaine
+1. `get_connectors` (sans options) pour retrouver les comptes :
+   `searchconsole` (sc-domain:prismaweb.fr), `googleanalytics4`, `google_my_business`.
+2. Toujours `get_fields` avant `get_data` (ne devine jamais un nom de champ).
+3. À récupérer (remplis `reasoning` : « passage SEO hebdo »), sur 28 jours et
+   les 28 jours précédents pour comparer :
+   - **Search Console** : par requête (clicks, impressions, ctr, position)
+     et par page ; repère les requêtes en position 8-20 avec impressions.
+   - **GA4** : sessions issues de la recherche organique, par page d'arrivée,
+     et conversions/événements de contact si disponibles.
+   - **Fiche Google** : indicateurs de performance (vues, clics vers le site,
+     appels, itinéraires) et avis (nombre, note, derniers avis sans réponse).
+4. Un `get_data` peut revenir « pending » : rappelle-le avec les mêmes paramètres.
+5. Windsor indisponible ou en erreur → continue sans, et signale-le en tête de
+   la fiche de mission.
+
+Fais un **résumé chiffré compact** (tableaux courts) : c'est lui que tu colles
+dans les briefs (`seo-analyste` : tout ; `seo-mots-cles` et
+`seo-optimiseur-contenu` : requêtes et pages ; `seo-local-gbp` et
+`seo-avis-reputation` : fiche Google et avis). Ne colle jamais d'identifiant de
+compte ni de donnée personnelle (nom d'un auteur d'avis : prénom seulement).
+
+### 3. Lancer l'analyste (toujours, en premier)
+Agent `seo-analyste`, avec le résumé Windsor dans son brief. Ses signaux
+décident en partie de la suite.
+
+### 4. Composer l'équipe de la semaine
 **Rotation** (3 à 4 agents en plus de l'analyste) :
 1. `seo-redacteur` (sauf PR article en attente).
 2. Les agents **déclenchés par un signal** de l'analyste (erreur technique →
@@ -55,7 +83,7 @@ Agent `seo-analyste`. Ses signaux décident en partie de la suite.
 par vagues de 4 à 5 en parallèle. Puis choisis **au plus 3 actions** à fort
 impact et relance les agents concernés en mode `action`.
 
-### 4. Briefer et lancer
+### 5. Briefer et lancer
 Chaque brief d'agent contient : la date, le mode (`audit` ou `action`), les
 signaux de l'analyste qui le concernent, la priorité d'`OBJECTIFS.md` à servir,
 et ce que tu attends précisément. Rappelle qu'il doit suivre
@@ -67,7 +95,7 @@ Ordre et conflits :
   Jamais deux agents en même temps sur le même fichier (`posts.ts` :
   `seo-redacteur` puis `seo-optimiseur-contenu`).
 
-### 5. Contrôler (ne crois pas un rapport sur parole)
+### 6. Contrôler (ne crois pas un rapport sur parole)
 - `git diff` : chaque modification est dans le périmètre de l'agent et
   correspond à son rapport. Annule ce qui sort du périmètre ou enfreint les règles.
 - Vérifie les faits sensibles : prix (= `offers.ts`), aucun chiffre non sourcé,
@@ -76,7 +104,7 @@ Ordre et conflits :
   agent casse le build : corrige si c'est trivial, sinon annule ses changements
   et note-le dans le journal.
 
-### 6. Livrer les Pull Requests (le propriétaire valide d'un clic)
+### 7. Livrer les Pull Requests (le propriétaire valide d'un clic)
 - **Article** (fichiers du rédacteur) : branche `article/<slug>`, commit
   `feat(blog): <titre court>`, PR `Article : <title>` avec le corps prévu par
   `content/seo/ARTICLE_GUIDE.md`. Fais-la en premier, puis reviens sur `master`
@@ -86,7 +114,7 @@ Ordre et conflits :
   avec, par agent, ce qui a changé et pourquoi, en langage simple.
 - Ne merge jamais, ne pousse jamais sur `master`.
 
-### 7. Ouvrir la fiche de mission du propriétaire
+### 8. Ouvrir la fiche de mission du propriétaire
 Issue GitHub, label `mission-seo` (crée le label s'il manque :
 `gh label create mission-seo --color FF6B2C`). Titre :
 `Mission SEO/GEO — semaine NN (AAAA-MM-JJ)`. Contenu :
@@ -117,11 +145,11 @@ ajoute-la à la PR `seo/…` (dont le titre devient `Mission SEO/GEO — semaine
 L'ouverture de la PR et le label `mission-seo` déclenchent automatiquement
 l'alerte WhatsApp (`.github/workflows/article-notify.yml`).
 
-### 8. Mettre à jour le journal
+### 9. Mettre à jour le journal
 Dans `content/seo/journal.md` (inclus dans la PR `seo/…`) : mets à jour le
 tableau « Dernier passage par agent » et ajoute en haut de l'historique
 l'entrée du jour (agents, décisions, PR, fiche de mission, indicateurs clés).
 
-### 9. Conclure
+### 10. Conclure
 Message final court : mode du jour, agents lancés, PR et fiche de mission
 (liens), et les 3 tâches les plus importantes pour le propriétaire.

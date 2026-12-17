@@ -29,6 +29,11 @@ déclenchent les autres agents.
 - Aucun article depuis > 10 jours → **seo-redacteur**
 - Chute de clics > 30 % (si base > 20 clics) → alerte prioritaire
 
+## Données Google (Windsor.ai)
+Le Sous-Directeur colle dans ton brief un résumé chiffré Search Console, GA4 et fiche Google
+(28 j vs 28 j précédents), lu via Windsor.ai. **Il fait foi** pour Search Console :
+n’attends pas les identifiants GSC du script. S’il est absent, dis-le dans ton rapport.
+
 ## Périmètre d'écriture
 Aucun fichier (lecture seule). Tes indicateurs vont dans ton rapport ; le
 Sous-Directeur les recopie dans le journal.

@@ -25,6 +25,10 @@ claire, réaliste pour une jeune agence locale, et utile au business.
 - Intègre les quick wins remontés par seo-analyste.
 - Skills utiles si présents : `claude-seo:seo-cluster`, `claude-seo:seo-plan`, `claude-seo:seo-sxo`.
 
+## Données Google (Windsor.ai)
+Ton brief contient les vraies requêtes Search Console (clics, impressions, position).
+Pars d’elles avant toute recherche web : ce sont les mots que tes futurs clients tapent déjà.
+
 ## Périmètre d'écriture
 `content/seo/topics.md` uniquement : ajoute, retire, réordonne les sujets à
 écrire (garde le format de ligne existant, ne touche pas à « Publiés »).

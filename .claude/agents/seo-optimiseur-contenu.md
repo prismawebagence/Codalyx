@@ -23,6 +23,10 @@ rentable qu'un nouvel article.
 - `readingMinutes` cohérent, `dateModified` = aujourd'hui si changement de fond.
 - Skills utiles si présents : `claude-seo:seo-content`, `claude-seo:seo-geo`.
 
+## Données Google (Windsor.ai)
+Ton brief contient les requêtes et pages Search Console : choisis l’article à
+optimiser d’après elles (impressions élevées, position 8-20, CTR faible).
+
 ## Périmètre d'écriture
 `src/lib/posts.ts` (articles existants uniquement, jamais le slug).
 `npm run seo:posts` doit passer avec 0 erreur.
