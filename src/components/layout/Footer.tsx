@@ -52,9 +52,9 @@ export function Footer() {
 
           {/* Col 2 — Services */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-[#FF6B2C]">
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-[#FF6B2C]">
               Services
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-3">
               {serviceLinks.map((link) => (
                 <li key={link.href}>
@@ -71,9 +71,9 @@ export function Footer() {
 
           {/* Col 3 — Agence */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-[#FF6B2C]">
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-[#FF6B2C]">
               Agence
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-3">
               {agenceLinks.map((link) => (
                 <li key={link.href}>
@@ -90,9 +90,9 @@ export function Footer() {
 
           {/* Col 4 — Légal */}
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-[#FF6B2C]">
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-[#FF6B2C]">
               Légal
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-3">
               {legalLinks.map((link) => (
                 <li key={link.href}>

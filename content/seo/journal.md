@@ -7,18 +7,18 @@ ajoute une entrée **en haut** de l'historique à chaque passage.
 
 | Agent | Dernier passage | Mode | Prochain passage conseillé |
 |---|---|---|---|
-| seo-analyste | — | — | prochain lundi |
-| seo-mots-cles | — | — | prochain lundi |
+| seo-analyste | 2026-12-17 | rotation | prochain lundi |
+| seo-mots-cles | 2026-12-17 | rotation | dans 2 à 4 semaines |
 | seo-veille-concurrents | — | — | 1er lundi du mois |
-| seo-technique | — | — | prochain lundi |
+| seo-technique | 2026-12-17 | rotation | après choix du domaine par le propriétaire |
 | seo-performance | — | — | 1er lundi du mois |
 | seo-donnees-structurees | — | — | 1er lundi du mois |
 | seo-on-page | — | — | 1er lundi du mois |
 | seo-sxo-conversion | — | — | 1er lundi du mois |
-| seo-redacteur | — | — | prochain lundi |
+| seo-redacteur | 2026-12-17 | rotation | prochain lundi (sujet : devis de site internet) |
 | seo-optimiseur-contenu | — | — | 1er lundi du mois |
 | seo-pages-locales | — | — | 1er lundi du mois |
-| seo-local-gbp | — | — | prochain lundi |
+| seo-local-gbp | 2026-12-17 | audit | dans 2 semaines (post Google) |
 | seo-avis-reputation | — | — | 1er lundi du mois |
 | seo-citations-nap | — | — | 1er lundi du mois |
 | seo-netlinking | — | — | 1er lundi du mois |
@@ -34,3 +34,11 @@ ajoute une entrée **en haut** de l'historique à chaque passage.
 - PR : … · Mission : …
 - Indicateurs clés : …
 -->
+
+### 2026-12-17 — semaine 51 — rotation
+- Agents : seo-analyste, seo-mots-cles, seo-local-gbp (audit), seo-redacteur, seo-technique.
+- Décisions / priorités : article « prix site internet strasbourg » en PR séparée ; calendrier éditorial réordonné (devis, architecte, ostéopathe…) ; PrestaShop écarté pour l'instant (6 impressions, pas d'offre ni de démo) ; correctifs techniques sans risque (404 en français, sitemap sans dates fictives, accessibilité /contact). Le choix apex/www n'est PAS fait dans le code : décision propriétaire dans Vercel.
+- Limites : prismaweb.fr et PageSpeed inaccessibles depuis la session (proxy 403 / 429), donc aucune mesure live ; Windsor limité à 30 jours d'historique (pas de comparaison) ; GA4 sans donnée (aucune balise dans le code).
+- PR : article/prix-site-internet-strasbourg-2026 (#3) · seo/2026-12-17 · Mission : content/seo/missions/2026-12-17.md
+- Indicateurs clés (base de départ, Windsor 19/11–16/12) : Search Console 1 clic / ~270 impressions, accueil en position 7,7 ; fiche Google ~60 impressions, 0 clic, 0 appel, 0 avis ; GA4 0 ligne ; blog 3 articles (si #3 mergée) ; Lighthouse /contact accessibilité 89 → 96 en local.
+
