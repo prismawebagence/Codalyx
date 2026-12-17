@@ -43,6 +43,178 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "prix-site-internet-strasbourg-2026",
+    title: "Combien coûte un site internet à Strasbourg en 2026 ?",
+    metaTitle: "Prix d'un site internet à Strasbourg en 2026 | PrismaWeb",
+    description:
+      "Prix site internet Strasbourg : 790 € pour le Pack Vitrine, devis pour le sur-mesure. Les postes de coût d'un site pour artisan ou TPE, expliqués simplement.",
+    excerpt:
+      "Chez PrismaWeb, un site professionnel démarre à 790 € avec le Pack Vitrine, et le sur-mesure se chiffre sur devis. Voici ce qui fait réellement varier le prix.",
+    category: "Budget",
+    author: "Enzo Galle",
+    datePublished: "2026-12-17",
+    readingMinutes: 5,
+    cover: {
+      src: "/blog/seo-analyse-ordinateur.webp",
+      alt: "Ordinateur portable affichant des courbes de statistiques sur un bureau, pour illustrer le budget d'un site internet.",
+      credit: "Joshua Mayo / Pexels",
+    },
+    content: [
+      {
+        type: "lead",
+        text: "Le prix d'un site internet à Strasbourg dépend d'abord de ce que le site doit faire. Chez PrismaWeb, un site professionnel pour artisan, commerçant ou TPE démarre à 790 € avec le Pack Vitrine, livré en 5 à 7 jours ouvrés. Dès que le projet demande une boutique, une réservation ou un espace client, il passe en sur-mesure et se chiffre sur devis.",
+      },
+      {
+        type: "heading",
+        text: "Le prix d'un site internet : la réponse courte",
+      },
+      {
+        type: "paragraph",
+        text: "Il n'existe pas un prix unique, mais deux situations bien distinctes. Voici les tarifs de PrismaWeb, sans option cachée :",
+      },
+      {
+        type: "bullets",
+        items: [
+          "**Pack Vitrine : 790 €**, de 3 à 5 pages, livré en 5 à 7 jours ouvrés, paiement en deux fois (50 % à la signature, 50 % à la livraison) ;",
+          "**Offre Sur-Mesure : sur devis**, avec un périmètre défini ensemble avant tout engagement ;",
+          "**Maintenance & Sérénité : 99 € par mois**, entièrement optionnelle et sans engagement.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Le [Pack Vitrine](/offres/vitrine) répond à la plupart des besoins d'un indépendant qui veut exister sur Google : présenter son activité, ses services et être joignable facilement.",
+      },
+      {
+        type: "heading",
+        text: "Ce qui est compris dans le prix du Pack Vitrine",
+      },
+      {
+        type: "paragraph",
+        text: "Pour comparer des devis, regardez toujours le contenu et pas seulement le chiffre. Dans les 790 € du Pack Vitrine, vous avez :",
+      },
+      {
+        type: "bullets",
+        items: [
+          "un site responsive, lisible sur mobile, tablette et ordinateur ;",
+          "3 à 5 pages : Accueil, Services, À propos, Contact, plus une page au choix ;",
+          "un formulaire de contact qui vous envoie les demandes par email ;",
+          "le SEO de base : balises, meta description, sitemap et soumission à Google ;",
+          "l'hébergement sur Vercel, inclus à vie ;",
+          "la configuration de votre nom de domaine, si vous en avez un ;",
+          "2 révisions pendant le développement, puis la livraison avec tous les accès (Vercel et GitHub).",
+        ],
+      },
+      {
+        type: "heading",
+        text: "Les postes de coût d'un site, un par un",
+      },
+      {
+        type: "paragraph",
+        text: "Un budget de site internet se compose de plusieurs postes. Les connaître évite les mauvaises surprises :",
+      },
+      {
+        type: "steps",
+        ordered: true,
+        items: [
+          {
+            strong: "La création du site.",
+            text: "C'est le poste principal : design, intégration, mise en ligne. Il est forfaitaire pour le Pack Vitrine et chiffré sur devis pour le sur-mesure.",
+          },
+          {
+            strong: "L'hébergement.",
+            text: "Chez PrismaWeb, il est inclus dans le prix de création, sur Vercel, sans abonnement séparé à prévoir.",
+          },
+          {
+            strong: "Le nom de domaine.",
+            text: "Votre adresse en .fr ou .com se renouvelle chaque année, pour environ 10 à 15 € par an. Il reste à votre charge et vous appartient.",
+          },
+          {
+            strong: "Les textes, photos et vidéos.",
+            text: "Ils ne sont pas créés dans le Pack Vitrine. Vous fournissez vos contenus, ou vous prévoyez un budget à part pour les faire réaliser.",
+          },
+          {
+            strong: "Les modifications après livraison.",
+            text: "Un tarif, un horaire, une photo à changer : c'est soit la maintenance, soit du temps facturé 65 € de l'heure hors forfait.",
+          },
+        ],
+      },
+      {
+        type: "heading",
+        text: "Ce qui fait passer un projet du pack au sur-mesure",
+      },
+      {
+        type: "paragraph",
+        text: "Le Pack Vitrine exclut volontairement certaines fonctionnalités : la réservation ou prise de rendez-vous en ligne, le blog, l'espace client ou membre, la boutique en ligne et le paiement. Si vous en avez besoin, c'est l'[Offre Sur-Mesure](/offres/sur-mesure) qu'il vous faut.",
+      },
+      {
+        type: "paragraph",
+        text: "Dans ce cas, on décrit ensemble votre besoin, puis vous recevez un devis détaillé avant tout engagement. Rien n'est facturé avant votre accord. Un restaurateur de la Krutenau qui veut des réservations en ligne ou un commerçant de Neudorf qui veut vendre en ligne relèvent donc du devis, pas du pack.",
+      },
+      {
+        type: "heading",
+        text: "La maintenance : utile, mais jamais obligatoire",
+      },
+      {
+        type: "paragraph",
+        text: "La Maintenance & Sérénité coûte 99 € par mois, sans engagement, résiliable par email avec 30 jours de préavis. Elle comprend jusqu'à 1 h de modifications par mois, la surveillance du site 24 h/24, les corrections de bugs, les mises à jour de sécurité, la gestion du domaine et un rapport mensuel.",
+      },
+      {
+        type: "paragraph",
+        text: "Si vous préférez ne rien prendre, vous restez propriétaire de votre site et pouvez faire appel à nous ponctuellement, à 65 € de l'heure hors forfait, avec accord préalable.",
+      },
+      {
+        type: "heading",
+        text: "Comment bien comparer les devis d'un site internet",
+      },
+      {
+        type: "paragraph",
+        text: "Pour comparer deux propositions à Strasbourg ou ailleurs, posez les mêmes questions à chaque prestataire :",
+      },
+      {
+        type: "bullets",
+        items: [
+          "le prix annoncé est-il tout compris, ou l'hébergement et les mises à jour s'ajoutent-ils ?",
+          "le nom de domaine et le code source vous appartiennent-ils ?",
+          "quels sont les délais de livraison, par écrit ?",
+          "que coûte une modification après la mise en ligne ?",
+          "la maintenance est-elle obligatoire, ou avec engagement ?",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Pour savoir si un site vaut le coup avant de budgéter, lisez [pourquoi un site est indispensable pour un artisan ou un commerçant](/blog/site-web-indispensable-artisan-commercant). Pour être trouvé ensuite par vos clients, consultez notre guide du [SEO local à Strasbourg](/blog/seo-local-strasbourg-google).",
+      },
+      {
+        type: "cta",
+        text: "Vous voulez savoir si votre projet relève du Pack Vitrine ou du sur-mesure ? Décrivez-le en quelques lignes : la réponse est gratuite et sans engagement.",
+        label: "Demander mon devis",
+        href: "/contact",
+      },
+    ],
+    faqs: [
+      {
+        question: "Quel est le prix d'un site internet pour un artisan à Strasbourg ?",
+        answer:
+          "Chez PrismaWeb, le Pack Vitrine coûte 790 € pour un site de 3 à 5 pages livré en 5 à 7 jours ouvrés. Si votre projet demande des fonctionnalités avancées, le tarif est établi sur devis.",
+      },
+      {
+        question: "L'hébergement est-il compris dans le prix ?",
+        answer:
+          "Oui. L'hébergement sur Vercel est inclus à vie dans le prix de création. Seul le nom de domaine, d'environ 10 à 15 € par an, reste à votre charge.",
+      },
+      {
+        question: "La maintenance est-elle obligatoire ?",
+        answer:
+          "Non. La Maintenance & Sérénité (99 € par mois) est optionnelle, sans engagement, et résiliable avec 30 jours de préavis par email. Sans elle, les modifications sont facturées 65 € de l'heure.",
+      },
+      {
+        question: "Combien coûte un site avec boutique ou réservation en ligne ?",
+        answer:
+          "Ces fonctionnalités sortent du Pack Vitrine et relèvent de l'Offre Sur-Mesure. Le prix dépend du périmètre : vous recevez un devis détaillé avant tout engagement.",
+      },
+    ],
+  },
+  {
     slug: "site-web-indispensable-artisan-commercant",
     title:
       "Pourquoi un site professionnel est indispensable pour un artisan ou un commerçant",
@@ -217,7 +389,7 @@ export const posts: Post[] = [
       {
         question: "Combien coûte un site pour un commerçant ou un artisan ?",
         answer:
-          "Un site vitrine professionnel démarre à quelques centaines d'euros. Chez PrismaWeb, le Pack Vitrine commence à 790 €. Le coût réel se mesure surtout à ce qu'un site vous rapporte en clients supplémentaires.",
+          "Un site vitrine professionnel démarre à quelques centaines d'euros. Chez PrismaWeb, le Pack Vitrine commence à 790 €. Le détail des postes de coût est dans notre guide : [combien coûte un site internet à Strasbourg](/blog/prix-site-internet-strasbourg-2026).",
       },
       {
         question: "Faut-il des compétences techniques pour avoir un site ?",
