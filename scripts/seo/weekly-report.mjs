@@ -43,7 +43,12 @@ const [onpageR, gscR, prsR] = await Promise.all([
     const headers = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
     const res = await fetch(`https://api.github.com/repos/${repo}/pulls?state=open&per_page=50`, { headers });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return (await res.json()).filter((pr) => pr.head.ref.startsWith("article/"));
+    // Dépôt public : n'importe qui peut ouvrir une PR depuis un fork avec une
+    // branche « article/… ». On ne liste que les branches poussées dans CE dépôt
+    // (donc par toi ou l'agent), pour ne jamais relayer une fausse demande de validation.
+    return (await res.json()).filter(
+      (pr) => pr.head.ref.startsWith("article/") && pr.head.repo?.full_name === repo,
+    );
   }),
 ]);
 
