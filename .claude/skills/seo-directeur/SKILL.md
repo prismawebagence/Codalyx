@@ -47,8 +47,12 @@ jamais d'action d'écriture (posts, réponses aux avis, modification de la fiche
 1. `get_connectors` (sans options) pour retrouver les comptes :
    `searchconsole` (sc-domain:prismaweb.fr), `googleanalytics4`, `google_my_business`.
 2. Toujours `get_fields` avant `get_data` (ne devine jamais un nom de champ).
-3. À récupérer (remplis `reasoning` : « passage SEO hebdo »), sur 28 jours et
-   les 28 jours précédents pour comparer :
+3. À récupérer (remplis `reasoning` : « passage SEO hebdo ») sur **deux
+   périodes de 14 jours** : les 14 derniers jours (J-14 à J-1) et les 14 jours
+   d'avant (J-28 à J-15), pour comparer. Le compte Windsor est en essai, limité
+   aux **30 derniers jours** : ne demande jamais de date plus ancienne que J-30.
+   Si Windsor refuse quand même une période (« trial includes the last 30
+   days »), garde l'autre et signale que la comparaison manque.
    - **Search Console** : par requête (clicks, impressions, ctr, position)
      et par page ; repère les requêtes en position 8-20 avec impressions.
    - **GA4** : sessions issues de la recherche organique, par page d'arrivée,

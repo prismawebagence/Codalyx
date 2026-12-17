@@ -31,7 +31,7 @@ déclenchent les autres agents.
 
 ## Données Google (Windsor.ai)
 Le Sous-Directeur colle dans ton brief un résumé chiffré Search Console, GA4 et fiche Google
-(28 j vs 28 j précédents), lu via Windsor.ai. **Il fait foi** pour Search Console :
+(14 derniers jours vs les 14 jours d'avant), lu via Windsor.ai. **Il fait foi** pour Search Console :
 n’attends pas les identifiants GSC du script. S’il est absent, dis-le dans ton rapport.
 
 ## Périmètre d'écriture
