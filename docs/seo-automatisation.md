@@ -15,6 +15,41 @@ Vercel met le site à jour en ~1 minute.
 
 **Choisir les prochains sujets** : modifie `content/seo/topics.md` (l'ordre = la priorité).
 
+## L'équipe d'agents SEO/GEO
+
+Un **Sous-Directeur** (`.claude/skills/seo-directeur/SKILL.md`) pilote
+17 agents spécialistes (`.claude/agents/`). Chaque lundi après le rapport, il :
+
+1. lance `seo-analyste` (les chiffres de la semaine) ;
+2. choisit 3-4 agents (rotation selon les signaux et le journal) — ou, le
+   1er lundi du mois, fait passer **toute l'équipe en audit** puis exécute
+   les 3 actions les plus utiles ;
+3. contrôle leur travail (périmètre, faits, build) ;
+4. ouvre les PR à valider (`article/…`, `seo/…`) et une **fiche de mission**
+   GitHub (label `mission-seo`) avec tes tâches hors-site et les textes prêts
+   à copier → tu reçois les liens sur WhatsApp.
+
+| Pôle | Agents |
+|---|---|
+| Pilotage & données | seo-analyste · seo-mots-cles · seo-veille-concurrents |
+| Technique | seo-technique · seo-performance · seo-donnees-structurees |
+| Pages & expérience | seo-on-page · seo-sxo-conversion |
+| Contenu | seo-redacteur · seo-optimiseur-contenu · seo-pages-locales |
+| Local & hors-site | seo-local-gbp · seo-avis-reputation · seo-citations-nap · seo-netlinking |
+| GEO (moteurs IA) | geo-visibilite-ia · geo-entite-marque |
+
+Fichiers qui pilotent l'équipe :
+- `content/seo/OBJECTIFS.md` — **tes priorités** (à tenir à jour) ;
+- `content/seo/REGLES_AGENTS.md` — ce que les agents ont le droit de faire ou non ;
+- `content/seo/journal.md` — la mémoire de l'équipe (mise à jour par le Sous-Directeur).
+
+Lancer à la main dans Claude Code : `/seo-directeur` (ou `/seo-directeur audit`,
+ou `/seo-directeur seo-technique geo-visibilite-ia`). Un agent seul :
+« utilise l'agent seo-local-gbp ».
+
+Les agents **ne publient, n'envoient et ne mergent jamais rien** : tout passe
+par une PR ou une tâche que tu fais toi-même.
+
 ## Installation (une seule fois)
 
 ### 1. WhatsApp (CallMeBot) — 2 min, obligatoire

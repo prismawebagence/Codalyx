@@ -1,15 +1,27 @@
-# Prévient sur WhatsApp dès que l'agent hebdo ouvre une PR d'article à valider.
-name: Article à valider
+# Alertes WhatsApp de l'équipe SEO/GEO :
+# - une PR « article/… » ou « seo/… » est ouverte  -> lien pour relire et valider
+# - une fiche de mission reçoit le label « mission-seo » -> lien vers tes tâches
+#
+# Sécurité (dépôt public) : seules les branches de CE dépôt sont prises en compte
+# (jamais une PR venant d'un fork), et seul quelqu'un ayant les droits sur le
+# dépôt peut poser un label — une Issue ouverte par un inconnu ne déclenche rien.
+# Les textes (titres) passent par des variables d'environnement, jamais
+# directement dans le script, pour éviter toute injection de commande.
+name: Alertes WhatsApp SEO
 
 on:
   pull_request:
     types: [opened, reopened]
     branches: [master]
+  issues:
+    types: [labeled]
 
 jobs:
-  notify:
-    # Uniquement les branches de CE dépôt : jamais une PR venant d'un fork.
-    if: startsWith(github.head_ref, 'article/') && github.event.pull_request.head.repo.full_name == github.repository
+  pr:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (startsWith(github.head_ref, 'article/') || startsWith(github.head_ref, 'seo/'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -21,8 +33,6 @@ jobs:
         with:
           node-version: 24
 
-      # Titre et lien passés par variables d'environnement (jamais insérés
-      # directement dans le script) pour éviter toute injection de commande.
       - name: Message WhatsApp
         env:
           CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
@@ -33,8 +43,36 @@ jobs:
           node --input-type=module -e '
             import { sendWhatsApp } from "./scripts/seo/lib/whatsapp.mjs";
             await sendWhatsApp(
-              `*📝 Nouvel article prêt à relire*\n${process.env.PR_TITLE}\n\n${process.env.PR_URL}\n\n` +
+              `*📝 À relire et valider*\n${process.env.PR_TITLE}\n\n${process.env.PR_URL}\n\n` +
               `Aperçu Vercel dans les commentaires de la PR. Pour publier : bouton « Merge ». ` +
               `Attends que le check « SEO garde-fou » soit vert ✅.`
+            );
+          '
+
+  mission:
+    if: github.event_name == 'issues' && github.event.label.name == 'mission-seo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/seo/lib
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Message WhatsApp
+        env:
+          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        run: |
+          node --input-type=module -e '
+            import { sendWhatsApp } from "./scripts/seo/lib/whatsapp.mjs";
+            await sendWhatsApp(
+              `*🎯 ${process.env.ISSUE_TITLE}*\n\nTes tâches SEO/GEO de la semaine (textes prêts à copier) :\n` +
+              `${process.env.ISSUE_URL}\n\nCoche les cases au fur et à mesure.`
             );
           '

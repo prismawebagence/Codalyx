@@ -5,8 +5,12 @@
 // Sources : crawl on-page du sitemap, PageSpeed Insights (mobile),
 // Google Search Console, état du blog (posts.ts + articles en attente).
 // Chaque source est indépendante : si l'une échoue, le rapport part quand même.
+//
+// Options (utilisées par l'agent seo-analyste) :
+//   --no-send        n'envoie pas le WhatsApp (affiche seulement le message)
+//   --json <fichier> écrit toutes les données collectées dans ce fichier JSON
 
-import { appendFile } from "node:fs/promises";
+import { appendFile, writeFile } from "node:fs/promises";
 import { auditSite, countIssues } from "./lib/onpage.mjs";
 import { fetchPsi } from "./lib/psi.mjs";
 import { fetchGsc } from "./lib/gsc.mjs";
@@ -47,7 +51,7 @@ const [onpageR, gscR, prsR] = await Promise.all([
     // branche « article/… ». On ne liste que les branches poussées dans CE dépôt
     // (donc par toi ou l'agent), pour ne jamais relayer une fausse demande de validation.
     return (await res.json()).filter(
-      (pr) => pr.head.ref.startsWith("article/") && pr.head.repo?.full_name === repo,
+      (pr) => /^(article|seo)\//.test(pr.head.ref) && pr.head.repo?.full_name === repo,
     );
   }),
 ]);
@@ -142,4 +146,30 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   await appendFile(process.env.GITHUB_STEP_SUMMARY, d.join("\n") + "\n");
 }
 
-await sendWhatsApp(message);
+const args = process.argv.slice(2);
+const jsonIdx = args.indexOf("--json");
+if (jsonIdx !== -1 && args[jsonIdx + 1]) {
+  await writeFile(
+    args[jsonIdx + 1],
+    JSON.stringify(
+      {
+        site: SITE,
+        generatedAt: new Date().toISOString(),
+        verdict,
+        onpage: { ...onpage, pages: pages.map((p) => ({ url: p.url, issues: p.issues })) },
+        psi,
+        gsc,
+        gscError: gscR.ok ? null : gscR.error,
+        blog: { posts: posts.length, lastPost: lastPost?.slug ?? null, daysSinceLastPost },
+        pendingPrs: prsR.ok ? prsR.value.map((pr) => ({ title: pr.title, url: pr.html_url })) : null,
+        whatsappMessage: message,
+      },
+      null,
+      2,
+    ),
+  );
+  console.log(`Données écrites dans ${args[jsonIdx + 1]}`);
+}
+
+if (args.includes("--no-send")) console.log(message);
+else await sendWhatsApp(message);
