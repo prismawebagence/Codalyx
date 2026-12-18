@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { classifyLeadSource } from "@/lib/lead-source";
 
 export const runtime = "nodejs";
 
@@ -33,11 +34,30 @@ const contactSchema = z.object({
     .regex(/^(\+33|0)[1-9](\d{2}){4}$/u)
     .or(z.literal(""))
     .optional(),
-  projectType: z.enum(["vitrine", "sur-mesure", "maintenance", "autre"]),
+  projectType: z.enum(["audit", "vitrine", "sur-mesure", "maintenance", "autre"]),
   message: z.string().min(10).max(5_000),
   // Honeypot — un bot rempli ce champ, un humain non.
   website: z.string().max(0).optional().or(z.literal("")),
+  // D'où vient la demande (page d'arrivée, utm, domaine précédent) — jamais de PII.
+  source: z
+    .object({
+      landing: z.string().max(200),
+      utm_source: z.string().max(200),
+      utm_medium: z.string().max(200),
+      utm_campaign: z.string().max(200),
+      referrer: z.string().max(200),
+    })
+    .partial()
+    .optional(),
 });
+
+const TYPE_LABELS: Record<string, string> = {
+  audit: "Audit gratuit",
+  vitrine: "Pack Vitrine",
+  "sur-mesure": "Sur-mesure",
+  maintenance: "Maintenance",
+  autre: "Autre",
+};
 
 function escapeHtml(s: string): string {
   return s
@@ -100,13 +120,24 @@ export async function POST(request: Request) {
 
     if (apiKey) {
       const resend = new Resend(apiKey);
-      const subject = `Nouveau contact — ${data.projectType}`;
+      const canal = classifyLeadSource(data.source);
+      const subject = `[${TYPE_LABELS[data.projectType]}] ${data.name} · via ${canal}`;
+      const s = data.source ?? {};
+      const sourceLine = [
+        `canal : ${canal}`,
+        s.landing && `page : ${s.landing}`,
+        s.utm_source && `utm : ${[s.utm_source, s.utm_medium, s.utm_campaign].filter(Boolean).join(" / ")}`,
+        s.referrer && `venu de : ${s.referrer}`,
+      ]
+        .filter(Boolean)
+        .join(" · ");
       const html = `
         <table style="font-family:system-ui,sans-serif;font-size:14px;color:#0a0a0a;line-height:1.5">
           <tr><td style="padding:4px 12px 4px 0"><strong>Nom</strong></td><td>${escapeHtml(data.name)}</td></tr>
           <tr><td style="padding:4px 12px 4px 0"><strong>Email</strong></td><td>${escapeHtml(data.email)}</td></tr>
           <tr><td style="padding:4px 12px 4px 0"><strong>Téléphone</strong></td><td>${escapeHtml(data.phone || "—")}</td></tr>
-          <tr><td style="padding:4px 12px 4px 0"><strong>Formule</strong></td><td>${escapeHtml(data.projectType)}</td></tr>
+          <tr><td style="padding:4px 12px 4px 0"><strong>Formule</strong></td><td>${escapeHtml(TYPE_LABELS[data.projectType])}</td></tr>
+          <tr><td style="padding:4px 12px 4px 0"><strong>Source</strong></td><td>${escapeHtml(sourceLine)}</td></tr>
           <tr><td style="padding:12px 12px 4px 0;vertical-align:top"><strong>Message</strong></td><td style="padding-top:12px;white-space:pre-wrap">${escapeHtml(data.message)}</td></tr>
         </table>
       `;
@@ -127,9 +158,17 @@ export async function POST(request: Request) {
           { status: 502 }
         );
       }
+    } else if (process.env.NODE_ENV === "production") {
+      // En production, une demande perdue en silence est un client perdu :
+      // on prévient le visiteur au lieu d'afficher « envoyé ». Aucune PII en logs.
+      console.error("[contact] RESEND_API_KEY absent en production.");
+      return NextResponse.json(
+        { success: false, message: "Envoi momentanément indisponible. Écrivez à contact@prismaweb.fr." },
+        { status: 503 }
+      );
     } else {
-      // Mode dev / clé manquante — on ne logge AUCUNE PII
-      console.warn("[contact] RESEND_API_KEY absent — message non envoyé.");
+      // Mode dev — on ne logge AUCUNE PII
+      console.warn("[contact] RESEND_API_KEY absent — message non envoyé (dev).");
     }
 
     return NextResponse.json({ success: true }, { status: 200 });

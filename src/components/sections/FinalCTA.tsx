@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import BookingCTA from "@/components/shared/BookingCTA";
+import { freeAudit } from "@/lib/offers";
 
 export default function FinalCTA() {
   return (
@@ -59,17 +60,17 @@ export default function FinalCTA() {
             damping: 15,
           }}
         >
-          <BookingCTA className="h-12 cursor-pointer rounded-full bg-[#FF6B2C] px-8 text-sm font-semibold text-white hover:bg-[#E55A1F]">
-            R&eacute;server un appel gratuit
-          </BookingCTA>
-
           <Link
-            href="/offres"
-            className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 px-8 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            href={freeAudit.href}
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-[#FF6B2C] px-8 text-sm font-semibold text-[#0A0A0A] transition-colors hover:bg-[#E55A1F]"
           >
-            Voir les offres
-            <ArrowRight className="size-4" />
+            {freeAudit.cta}
+            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
+
+          <BookingCTA className="h-12 cursor-pointer rounded-full border border-white/30 bg-transparent px-8 text-sm font-semibold text-white hover:bg-white/10">
+            Pr&eacute;f&eacute;rer un &eacute;change en visio
+          </BookingCTA>
         </motion.div>
       </div>
     </section>

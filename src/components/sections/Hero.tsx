@@ -3,8 +3,10 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useReducedMotion, type Variants } from "framer-motion";
-import { Calendar } from "lucide-react";
-import BookingCTA from "@/components/shared/BookingCTA";
+import { ArrowRight } from "lucide-react";
+import { freeAudit, offers } from "@/lib/offers";
+
+const vitrine = offers.find((o) => o.slug === "vitrine")!;
 
 const titleWords = ["Votre", "site", "internet", "à", "Strasbourg,", "votre", "meilleur", "commercial"];
 
@@ -131,8 +133,12 @@ export default function Hero() {
               animate="visible"
               custom={0}
             >
-              Nous créons des sites internet performants pour les artisans,
-              commerçants et professions libérales de Strasbourg et d&apos;Alsace.
+              Des sites internet performants pour les artisans, commerçants et
+              professions libérales de Strasbourg et d&apos;Alsace.{" "}
+              <strong className="font-semibold text-[#0A0A0A]">
+                {vitrine.name} à {vitrine.priceFormatted} € net, prix fixe, en ligne en{" "}
+                {vitrine.delay}.
+              </strong>
             </motion.p>
 
             <motion.div
@@ -143,17 +149,29 @@ export default function Hero() {
               custom={1}
             >
               <Link
+                href={freeAudit.href}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#FF6B2C] px-8 text-sm font-semibold text-[#0A0A0A] transition-colors hover:bg-[#E55A1F]"
+              >
+                {freeAudit.cta}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+
+              <Link
                 href="/offres"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[#FF6B2C] px-8 text-sm font-semibold text-[#0A0A0A] transition-colors hover:bg-[#E55A1F]"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#0A0A0A] bg-transparent px-8 text-sm font-semibold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white"
               >
                 Voir les offres
               </Link>
-
-              <BookingCTA className="h-12 rounded-full border border-[#0A0A0A] bg-transparent px-8 text-sm font-semibold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors">
-                <Calendar className="size-4" aria-hidden="true" />
-                Réserver un appel
-              </BookingCTA>
             </motion.div>
+            <motion.p
+              className="mt-4 text-sm text-[#52525B]"
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              custom={1}
+            >
+              Sans engagement, rendu sous {freeAudit.delay} par e-mail.
+            </motion.p>
           </div>
 
           {/* Browser mockup */}

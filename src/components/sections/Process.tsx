@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useInView, type Variants } from "framer-motion";
 import { MessageSquare, Palette, Code2, Rocket } from "lucide-react";
 import SectionTitle from "@/components/shared/SectionTitle";
+import { delaysSummary } from "@/lib/offers";
 
 const steps = [
   {
@@ -125,7 +126,7 @@ export default function Process() {
 
         {/* Bottom note */}
         <p className="mt-16 text-center text-sm text-[#71717A]">
-          D&eacute;lai : 5-7 jours pour le Pack Vitrine, 10-14 jours pour le Business, 21-30 jours pour le Pro
+          D&eacute;lai : {delaysSummary}. Offre sur-mesure : d&eacute;lai fix&eacute; dans le devis.
         </p>
       </div>
     </section>

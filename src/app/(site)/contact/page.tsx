@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import ContactForm from "@/components/shared/ContactForm";
 import { OG_IMAGE } from "@/lib/seo";
+import { freeAudit } from "@/lib/offers";
 
 export const metadata: Metadata = {
   title: "Contact | PrismaWeb — Agence Web à Strasbourg",
@@ -55,7 +56,8 @@ export default function ContactPage() {
             Parlons de votre projet
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg text-[#6B7280]">
-            Remplissez le formulaire ou contactez-nous directement. Nous vous répondons sous 24h.
+            Un devis, une question, ou simplement l&apos;audit gratuit de votre site actuel :
+            nous répondons sous 24 h ouvrées, et l&apos;audit vous arrive sous {freeAudit.delay}.
           </p>
         </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -17,6 +17,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { freeAudit } from "@/lib/offers";
+import { captureLeadSource, type LeadSource } from "@/lib/lead-source";
 
 export const contactFormSchema = z.object({
   name: z.string().min(2, "Le nom doit contenir au moins 2 caract\u00e8res.").max(120),
@@ -40,6 +42,7 @@ type ContactFormData = z.infer<typeof contactFormSchema>;
 // Source unique des choix « Type de projet » : alimente les items du menu
 // ET la traduction valeur technique → libellé affiché dans le champ.
 const projectOptions = [
+  { value: "audit", label: "Audit gratuit de mon site ou de ma fiche Google" },
   { value: "vitrine", label: "Pack Vitrine — 790 € net" },
   { value: "sur-mesure", label: "Offre sur-mesure — sur devis" },
   { value: "maintenance", label: "Maintenance seule" },
@@ -50,11 +53,14 @@ const PROJECT_PLACEHOLDER = "Choisir une formule";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [sentType, setSentType] = useState<string>("");
+  const source = useRef<LeadSource | undefined>(undefined);
 
   const {
     register,
     handleSubmit,
     setValue,
+    watch,
     reset,
     formState: { errors },
   } = useForm<ContactFormData>({
@@ -69,15 +75,30 @@ export default function ContactForm() {
     },
   });
 
+  const projectType = watch("projectType");
+  const isAudit = projectType === "audit";
+
+  // Lu dans le navigateur (et non via useSearchParams) pour que /contact reste
+  // pré-rendue : ?sujet=audit pré-sélectionne la formule, et on note d'où vient
+  // le visiteur (page, utm, domaine précédent).
+  useEffect(() => {
+    source.current = captureLeadSource();
+    const sujet = new URLSearchParams(window.location.search).get("sujet");
+    if (sujet && projectOptions.some((o) => o.value === sujet)) {
+      setValue("projectType", sujet);
+    }
+  }, [setValue]);
+
   async function onSubmit(data: ContactFormData) {
     setStatus("loading");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, source: source.current }),
       });
       if (!res.ok) throw new Error("Erreur serveur");
+      setSentType(data.projectType);
       setStatus("success");
       reset();
     } catch {
@@ -93,7 +114,9 @@ export default function ContactForm() {
           Message envoy&eacute; !
         </h2>
         <p className="text-[#71717A]">
-          Nous vous r&eacute;pondons sous 24h. &Agrave; tr&egrave;s vite !
+          {sentType === "audit"
+            ? `Votre audit vous arrive par e-mail sous ${freeAudit.delay}.`
+            : "Nous vous répondons par e-mail sous 24 h ouvrées."}
         </p>
       </div>
     );
@@ -172,7 +195,12 @@ export default function ContactForm() {
 
         <div className="space-y-2">
           <Label htmlFor="projectType">Type de projet *</Label>
-          <Select onValueChange={(v: string | null) => { if (v) setValue("projectType", v); }}>
+          <Select
+            value={projectType || null}
+            onValueChange={(v: string | null) => {
+              if (v) setValue("projectType", v, { shouldValidate: true });
+            }}
+          >
             <SelectTrigger
               id="projectType"
               aria-label="Type de projet"
@@ -208,7 +236,11 @@ export default function ContactForm() {
         <Textarea
           id="message"
           rows={5}
-          placeholder="D&eacute;crivez votre projet, votre activit&eacute;, vos objectifs..."
+          placeholder={
+            isAudit
+              ? "Votre métier, et l’adresse de votre site actuel (ou le nom de votre entreprise s’il n’y a pas de site)"
+              : "Décrivez votre projet, votre activité, vos objectifs..."
+          }
           {...register("message")}
           className={errors.message ? "border-red-400" : ""}
         />
@@ -230,7 +262,7 @@ export default function ContactForm() {
         ) : (
           <>
             <Send className="mr-2 size-4" />
-            Envoyer ma demande
+            {isAudit ? freeAudit.cta : "Envoyer ma demande"}
           </>
         )}
       </Button>

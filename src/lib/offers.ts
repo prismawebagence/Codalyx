@@ -147,6 +147,18 @@ export function buildOfferJsonLd(offer: Offer) {
   } as const;
 }
 
+/**
+ * Offre d'entrée sans engagement : l'audit gratuit du site actuel (ou de la fiche
+ * Google s'il n'y a pas de site). Délai identique à celui promis sur LinkedIn.
+ */
+export const freeAudit = {
+  name: "Audit gratuit",
+  cta: "Recevoir mon audit gratuit",
+  delay: "72 h",
+  summary: "Votre site actuel (ou votre fiche Google) passé au crible : ce qui vous fait perdre des clients, et quoi corriger en priorité.",
+  href: "/contact?sujet=audit",
+} as const;
+
 /** Délais lisibles, dérivés des offres à prix fixe (les seules avec un délai garanti). */
 export const delaysSummary = offers
   .filter((o) => !o.custom)

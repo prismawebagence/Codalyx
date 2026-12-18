@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/sheet";
 import { LogoMark } from "@/components/shared/LogoMark";
 import { cn } from "@/lib/utils";
+import { freeAudit } from "@/lib/offers";
 
 const navLinks = [
   { href: "/offres", label: "Offres" },
@@ -89,10 +90,10 @@ export function Header() {
         {/* Desktop CTA */}
         <div className="hidden md:block">
           <Link
-            href="/contact"
+            href={freeAudit.href}
             className="inline-flex h-10 items-center justify-center rounded-lg bg-[#FF6B2C] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#E55A1F]"
           >
-            Devis gratuit
+            {freeAudit.name}
           </Link>
         </div>
 
@@ -144,12 +145,12 @@ export function Header() {
                   <SheetClose
                     render={
                       <Link
-                        href="/contact"
+                        href={freeAudit.href}
                         className="flex h-11 w-full items-center justify-center rounded-lg bg-[#FF6B2C] text-sm font-semibold text-white transition-colors hover:bg-[#E55A1F]"
                       />
                     }
                   >
-                    Devis gratuit
+                    {freeAudit.name}
                   </SheetClose>
                 </div>
               </nav>
