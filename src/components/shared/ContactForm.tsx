@@ -89,9 +89,9 @@ export default function ContactForm() {
     return (
       <div className="flex flex-col items-center gap-4 rounded-2xl border border-[#E4E4E7] bg-white p-12 text-center">
         <CheckCircle2 className="size-12 text-[#FF6B2C]" />
-        <h3 className="font-heading text-xl font-semibold text-[#0A0A0A]">
+        <h2 className="font-heading text-xl font-semibold text-[#0A0A0A]">
           Message envoy&eacute; !
-        </h3>
+        </h2>
         <p className="text-[#71717A]">
           Nous vous r&eacute;pondons sous 24h. &Agrave; tr&egrave;s vite !
         </p>
@@ -173,7 +173,12 @@ export default function ContactForm() {
         <div className="space-y-2">
           <Label htmlFor="projectType">Type de projet *</Label>
           <Select onValueChange={(v: string | null) => { if (v) setValue("projectType", v); }}>
-            <SelectTrigger className={`w-full ${errors.projectType ? "border-red-400" : ""}`}>
+            <SelectTrigger
+              id="projectType"
+              aria-label="Type de projet"
+              aria-invalid={errors.projectType ? true : undefined}
+              className={`w-full ${errors.projectType ? "border-red-400" : ""}`}
+            >
               <SelectValue placeholder={PROJECT_PLACEHOLDER}>
                 {(value: string | null) =>
                   projectOptions.find((o) => o.value === value)?.label ??
@@ -215,7 +220,7 @@ export default function ContactForm() {
       <Button
         type="submit"
         disabled={status === "loading"}
-        className="h-12 w-full bg-[#FF6B2C] text-white hover:bg-[#E55A1F] font-semibold"
+        className="h-12 w-full bg-[#C2410C] text-white hover:bg-[#9A3412] font-semibold"
       >
         {status === "loading" ? (
           <>
