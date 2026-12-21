@@ -62,7 +62,11 @@ export default function AProposPage() {
           {/* Story */}
           <div className="mx-auto mt-16 max-w-3xl space-y-6 text-[#0A0A0A]">
             <p className="leading-relaxed">
-              PrismaWeb est une jeune agence web fondée à Strasbourg en 2026. Notre
+              <strong>PrismaWeb</strong> (prismaweb.fr) est une agence web
+              indépendante fondée à Strasbourg en 2026 par <strong>Enzo Galle</strong>,
+              entrepreneur individuel. Elle crée des sites internet pour les
+              artisans, commerçants, professions libérales et TPE de Strasbourg
+              et d&apos;Alsace. Notre
               ambition : proposer aux entreprises locales une alternative aux
               templates génériques et aux grosses structures impersonnelles.
               Chaque site est pensé pour <strong>un métier</strong>, <strong>un territoire</strong> et <strong>des clients précis</strong>.
@@ -73,6 +77,13 @@ export default function AProposPage() {
               clients qu&apos;il vous apporte. C&apos;est pourquoi nous construisons
               chaque projet autour de la performance, du référencement local et
               de la conversion.
+            </p>
+            <p className="leading-relaxed">
+              Pour éviter toute confusion : PrismaWeb, agence web de Strasbourg,
+              n&apos;est liée à aucune autre société ou agence portant un nom
+              proche. Son site officiel est prismaweb.fr et son contact
+              contact@prismaweb.fr. Vous pouvez juger de notre savoir-faire dans
+              nos <a href="/realisations" className="font-medium text-[#FF6B2C] underline-offset-4 hover:underline">démos de sites par métier</a>.
             </p>
             <p className="leading-relaxed">
               Notre positionnement transfrontalier est un atout : situés au

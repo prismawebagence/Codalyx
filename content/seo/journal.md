@@ -7,7 +7,7 @@ ajoute une entrée **en haut** de l'historique à chaque passage.
 
 | Agent | Dernier passage | Mode | Prochain passage conseillé |
 |---|---|---|---|
-| seo-analyste | 2026-12-17 | rotation | prochain lundi |
+| seo-analyste | 2026-12-21 | rotation | prochain lundi |
 | seo-mots-cles | 2026-12-17 | rotation | dans 2 à 4 semaines |
 | seo-veille-concurrents | — | — | 1er lundi du mois |
 | seo-technique | 2026-12-17 | rotation | après choix du domaine par le propriétaire |
@@ -15,15 +15,15 @@ ajoute une entrée **en haut** de l'historique à chaque passage.
 | seo-donnees-structurees | — | — | 1er lundi du mois |
 | seo-on-page | — | — | 1er lundi du mois |
 | seo-sxo-conversion | — | — | 1er lundi du mois |
-| seo-redacteur | 2026-12-17 | rotation | prochain lundi (sujet : devis de site internet) |
+| seo-redacteur | 2026-12-21 | rotation | prochain lundi (sujet : site internet pour architecte) |
 | seo-optimiseur-contenu | — | — | 1er lundi du mois |
 | seo-pages-locales | — | — | 1er lundi du mois |
-| seo-local-gbp | 2026-12-17 | audit | dans 2 semaines (post Google) |
-| seo-avis-reputation | — | — | 1er lundi du mois |
+| seo-local-gbp | 2026-12-21 | action (post) | dans 2 semaines (post Google) |
+| seo-avis-reputation | 2026-12-21 | action | après le premier client / 1er lundi du mois |
 | seo-citations-nap | — | — | 1er lundi du mois |
 | seo-netlinking | — | — | 1er lundi du mois |
 | geo-visibilite-ia | — | — | 1er lundi du mois |
-| geo-entite-marque | — | — | 1er lundi du mois |
+| geo-entite-marque | 2026-12-21 | action | quand les profils LinkedIn existent (sameAs) |
 
 ## Historique
 
@@ -34,6 +34,13 @@ ajoute une entrée **en haut** de l'historique à chaque passage.
 - PR : … · Mission : …
 - Indicateurs clés : …
 -->
+
+### 2026-12-21 — semaine 52 — rotation
+- Agents : seo-analyste, seo-redacteur, seo-local-gbp, seo-avis-reputation, geo-entite-marque.
+- Décisions / priorités : article « devis de site internet » en PR séparée (#6) ; page À propos : identité complète + désambiguïsation (signal « prisma strasbourg ») ; post Google = article prix ; première demande d'avis seulement auprès de vraies collaborations passées (aucun client signé). Pas de quick win Search Console (aucune requête en position 8-20). Transmis aux prochains passages : seo-donnees-structurees (`Person` fondateur avec @id/sameAs, auteur BlogPosting) et geo-visibilite-ia (ligne d'identité de llms.txt). 2 avertissements `readingMinutes` sur d'anciens articles non corrigés (hors périmètre article).
+- Limites : prismaweb.fr et PageSpeed inaccessibles (pas de mesure live) ; Windsor limité à 30 jours (comparaison 14 j / 14 j) ; GA4 sans donnée (aucune balise).
+- PR : article/devis-site-internet-strasbourg (#6) · seo/2026-12-21 · Mission : Issue GitHub `mission-seo`
+- Indicateurs clés (Windsor, 7–20/12 vs 23/11–6/12) : Search Console 0 clic / ~108 imp vs 1 clic / ~106 imp ; « devis développeur web strasbourg » 20 imp pos 62 ; « site vitrine strasbourg » 16 imp pos 44 ; fiche Google 11 imp vs 43, 0 clic/appel/avis ; GA4 0 ligne ; blog 4 articles (si #6 mergée).
 
 ### 2026-12-17 — semaine 51 — rotation
 - Agents : seo-analyste, seo-mots-cles, seo-local-gbp (audit), seo-redacteur, seo-technique.
