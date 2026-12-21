@@ -11,7 +11,6 @@ Format : `- [ ] Sujet — mot-clé principal — intention — liens internes à
 
 ## À écrire
 
-- [ ] Demander un devis de site internet : ce qu'il faut préciser et vérifier avant de signer — comparer devis site internet — commerciale/informationnelle — /contact, /offres/sur-mesure, /blog/<slug du sujet prix> (répond à la requête « devis développeur web strasbourg », 53 imp, pos 70 ; ne pas reprendre « prix » comme requête principale)
 - [ ] Site internet pour architecte : un portfolio qui fait signer — site internet architecte strasbourg — commerciale (métier) — /demos/architecte, /offres/sur-mesure (signal : « création site internet architecte strasbourg » pos 24)
 - [ ] Site internet pour ostéopathe : ce qu'il doit absolument contenir — site internet osteopathe — commerciale (métier) — /demos/osteopathe, /offres/vitrine
 - [ ] Site internet pour boulangerie et commerce de bouche : les indispensables — site internet boulangerie — commerciale (métier) — /demos/boulangerie, /offres/vitrine
@@ -29,6 +28,7 @@ Format : `- [ ] Sujet — mot-clé principal — intention — liens internes à
 
 ## Publiés
 
+- [x] Demander un devis de site internet : ce qu'il faut préciser et vérifier avant de signer → devis-site-internet-strasbourg, 2026-12-21
 - [x] Combien coûte un site internet à Strasbourg en 2026 ? → prix-site-internet-strasbourg-2026, 2026-12-17
 - [x] Pourquoi un site professionnel est indispensable pour un artisan ou un commerçant → site-web-indispensable-artisan-commercant, 2026-07-02
 - [x] SEO local : comment apparaître en premier sur Google à Strasbourg → seo-local-strasbourg-google, 2026-07-02

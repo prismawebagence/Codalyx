@@ -43,6 +43,179 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "devis-site-internet-strasbourg",
+    title: "Devis de site internet à Strasbourg : que vérifier avant de signer ?",
+    metaTitle: "Devis site internet à Strasbourg : à vérifier | PrismaWeb",
+    description:
+      "Devis site internet à Strasbourg : ce qu'il doit préciser, les points à vérifier avant de signer et les questions à poser à un développeur web ou une agence.",
+    excerpt:
+      "Un bon devis de site internet dit précisément ce que vous recevez, quand et à quelles conditions. Voici la liste des points à vérifier avant de signer.",
+    category: "Budget",
+    author: "Enzo Galle",
+    datePublished: "2026-12-21",
+    readingMinutes: 5,
+    cover: {
+      src: "/blog/site-responsive.webp",
+      alt: "Poste de travail avec un ordinateur portable, une tablette et un smartphone affichant un site web, pour illustrer la préparation d'un devis de site internet.",
+      credit: "Negative Space / Pexels",
+    },
+    content: [
+      {
+        type: "lead",
+        text: "Un bon devis de site internet à Strasbourg décrit par écrit ce que vous recevez, dans quel délai, pour quel prix et à quelles conditions : pages, fonctionnalités, hébergement, nom de domaine, modifications et propriété du site. Si l'un de ces points manque, demandez-le avant de signer. Que vous sollicitiez un développeur web indépendant ou une agence, la méthode de vérification est la même.",
+      },
+      {
+        type: "heading",
+        text: "Ce que doit contenir un devis de site internet",
+      },
+      {
+        type: "paragraph",
+        text: "Un devis n'est pas qu'un total. C'est la description du projet, ligne par ligne. Il doit au minimum indiquer :",
+      },
+      {
+        type: "bullets",
+        items: [
+          "le **périmètre** : nombre de pages, fonctionnalités prévues (formulaire, réservation, boutique, blog…) ;",
+          "ce qui est **exclu** : textes, photos, traductions, modifications après livraison ;",
+          "le **prix** et les modalités de paiement (acompte, solde) ;",
+          "le **délai** de livraison, écrit et non oral ;",
+          "le nombre de **révisions** incluses pendant la création ;",
+          "les **accès** que vous recevez à la livraison.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Chez PrismaWeb, par exemple, le [Pack Vitrine](/offres/vitrine) affiche son contenu, ses exclusions, son délai et son paiement en deux fois sur la page de l'offre. C'est le niveau de clarté à exiger de n'importe quel prestataire.",
+      },
+      {
+        type: "heading",
+        text: "Les 6 points à vérifier avant de signer",
+      },
+      {
+        type: "steps",
+        ordered: true,
+        items: [
+          {
+            strong: "Le prix est-il tout compris ?",
+            text: "Vérifiez si l'hébergement, la mise en ligne et la configuration du domaine sont inclus ou facturés à part.",
+          },
+          {
+            strong: "À qui appartiennent le site et le nom de domaine ?",
+            text: "Vous devez être propriétaire de votre domaine et recevoir les accès complets, pour ne jamais dépendre d'un prestataire.",
+          },
+          {
+            strong: "Que se passe-t-il après la livraison ?",
+            text: "Demandez le coût d'une modification (un tarif, une photo, un horaire) et si une maintenance est obligatoire ou facultative.",
+          },
+          {
+            strong: "Quels sont les délais, par écrit ?",
+            text: "Un délai précis, avec ce que vous devez fournir de votre côté (textes, photos), évite les projets qui s'éternisent.",
+          },
+          {
+            strong: "Qui fournit les contenus ?",
+            text: "Textes, photos et vidéos sont souvent exclus. Si vous ne les avez pas, prévoyez un budget ou du temps.",
+          },
+          {
+            strong: "Le référencement est-il prévu ?",
+            text: "Balises, plan du site et soumission à Google sont la base. Méfiez-vous des promesses de « première place » : personne ne peut la garantir.",
+          },
+        ],
+      },
+      {
+        type: "heading",
+        text: "Devis développeur web à Strasbourg : freelance ou agence, les mêmes questions",
+      },
+      {
+        type: "paragraph",
+        text: "Un développeur web indépendant et une agence peuvent tous deux livrer un excellent site. Ce qui change, c'est votre interlocuteur et l'organisation, pas ce que vous devez exiger. Dans les deux cas, demandez un devis écrit, comparez le contenu avant le chiffre, et vérifiez que vous aurez les accès à la livraison.",
+      },
+      {
+        type: "paragraph",
+        text: "Pour un projet local, un prestataire de Strasbourg ou de l'Eurométropole a un avantage simple : vous pouvez l'appeler, le rencontrer et lui parler de votre quartier, de Neudorf à la Krutenau, de vos clients et de votre concurrence directe.",
+      },
+      {
+        type: "heading",
+        text: "Comment comparer deux devis de site internet",
+      },
+      {
+        type: "paragraph",
+        text: "Ne comparez pas deux totaux, comparez deux périmètres. Mettez les devis côte à côte et reprenez la même grille :",
+      },
+      {
+        type: "bullets",
+        items: [
+          "même nombre de pages et mêmes fonctionnalités ?",
+          "hébergement, domaine et mises à jour : inclus ou en supplément ?",
+          "modifications après livraison : prix et délai de réponse ?",
+          "propriété du code, du domaine et des accès ?",
+          "engagement de durée sur la maintenance ou l'hébergement ?",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Un devis moins cher qui exclut l'hébergement et les modifications peut revenir plus cher qu'un devis plus complet. Le détail des postes de coût est dans notre guide sur [le prix d'un site internet à Strasbourg](/blog/prix-site-internet-strasbourg-2026).",
+      },
+      {
+        type: "heading",
+        text: "Quand le devis est vraiment nécessaire",
+      },
+      {
+        type: "paragraph",
+        text: "Pour un site vitrine simple, le prix peut être fixe et public. Dès que votre projet demande une boutique, une réservation en ligne, un espace client ou un blog, un devis personnalisé devient indispensable, car le périmètre dépend de vos besoins. C'est le principe de l'[Offre Sur-Mesure](/offres/sur-mesure) : on définit le besoin ensemble, puis vous recevez un devis détaillé avant tout engagement. Rien n'est facturé avant votre accord.",
+      },
+      {
+        type: "heading",
+        text: "Préparer votre demande pour obtenir un devis précis",
+      },
+      {
+        type: "paragraph",
+        text: "Plus votre demande est claire, plus le devis sera juste. Avant d'écrire, préparez quelques lignes sur :",
+      },
+      {
+        type: "bullets",
+        items: [
+          "votre activité et votre zone d'intervention ;",
+          "l'objectif du site : être trouvé sur Google, recevoir des appels, vendre, prendre des rendez-vous ;",
+          "les pages et fonctionnalités souhaitées ;",
+          "les contenus que vous avez déjà (logo, photos, textes) ;",
+          "un ou deux sites que vous aimez, et votre échéance éventuelle.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Si vous hésitez encore sur l'intérêt d'avoir un site, lisez d'abord [pourquoi un site est indispensable pour un artisan ou un commerçant](/blog/site-web-indispensable-artisan-commercant).",
+      },
+      {
+        type: "cta",
+        text: "Décrivez votre projet en quelques lignes : vous recevez une réponse claire, et un devis détaillé si votre besoin sort du cadre du pack. Sans engagement.",
+        label: "Demander mon devis",
+        href: "/contact",
+      },
+    ],
+    faqs: [
+      {
+        question: "Que doit contenir un devis de site internet ?",
+        answer:
+          "Il doit préciser le périmètre (pages et fonctionnalités), les exclusions, le prix, les modalités de paiement, le délai, le nombre de révisions et les accès remis à la livraison. Un devis sans ces éléments est incomplet.",
+      },
+      {
+        question: "Un devis de site internet est-il gratuit ?",
+        answer:
+          "Chez PrismaWeb, oui : la réponse à votre demande est gratuite et sans engagement, et rien n'est facturé avant votre accord sur le devis.",
+      },
+      {
+        question: "Comment comparer deux devis de site internet ?",
+        answer:
+          "Comparez les périmètres avant les prix : pages, fonctionnalités, hébergement, domaine, modifications après livraison et propriété du site. Deux totaux ne sont comparables que si le contenu est le même.",
+      },
+      {
+        question: "Faut-il un devis pour un site vitrine ?",
+        answer:
+          "Pas forcément : un site vitrine simple peut avoir un prix fixe affiché, comme le Pack Vitrine à 790 €. Un devis est nécessaire dès qu'il y a boutique, réservation, espace client ou blog.",
+      },
+    ],
+  },
+  {
     slug: "prix-site-internet-strasbourg-2026",
     title: "Combien coûte un site internet à Strasbourg en 2026 ?",
     metaTitle: "Prix d'un site internet à Strasbourg en 2026 | PrismaWeb",
